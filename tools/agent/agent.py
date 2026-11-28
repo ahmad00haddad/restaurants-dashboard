@@ -127,8 +127,13 @@ TG = f"https://api.telegram.org/bot{E.get('TELEGRAM_TOKEN', '')}/"
 
 
 def tg(method, **p):
-    r = httpx.post(TG + method, json=p, timeout=70)
-    j = r.json()
+    try:
+        r = httpx.post(TG + method, json=p, timeout=70)
+        j = r.json()
+    except Exception as e:  # Telegram is blocked without a VPN: never let it stop sending, inbox sync or bounces
+        log("telegram unreachable", method, str(e)[:100])
+        time.sleep(5)
+        return None
     if not j.get("ok"):
         log("telegram error", method, j.get("description"))
     return j.get("result")

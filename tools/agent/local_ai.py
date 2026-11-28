@@ -860,9 +860,9 @@ NGO_IDEAS = {
     },
 }
 NGO_WORKS = {  # one strong example per topic, chosen in code
-    "women": "https://www.behance.net/gallery/126287243/_", "children": "https://www.behance.net/gallery/225987725/_",
-    "disability": "https://www.behance.net/gallery/225987725/_", "health": "https://www.behance.net/gallery/225987725/_",
-    "youth": "https://www.behance.net/gallery/131010035/-Ezwitti", "education": "https://www.behance.net/gallery/226584981/QRTA",
+    "women": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "children": "https://www.behance.net/gallery/226584981/QRTA",
+    "disability": "https://www.behance.net/gallery/226584981/QRTA", "health": "https://www.behance.net/gallery/226584981/QRTA",
+    "youth": "https://www.behance.net/gallery/226584981/QRTA", "education": "https://www.behance.net/gallery/226584981/QRTA",
     "economic": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "relief": "https://www.behance.net/gallery/206048153/Rajaa-USAID",
 }
 NGO_DEFAULT_WORK = "https://www.behance.net/gallery/226584981/QRTA"
