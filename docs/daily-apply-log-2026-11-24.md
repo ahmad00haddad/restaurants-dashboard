@@ -14,3 +14,6 @@
 - Skills4Work "Video Production Specialist" (developmentaid, 11 Nov): same programme as Leaders S4W/19/2026, already offered 12 Nov; page behind bot check.
 - UNGM/ILO/NRC/AmCham Jordan video tenders: all closed (31 Oct, 22 Jul, 4 Jun, 30 Sep).
 - Japan: no open funded film residency found (Kinosaki, TOKAS, Shiro Oni, Fukuoka closed or not film). Next windows unchanged (FAAM Dec-Jan, Akiyoshidai Dec-Jan).
+
+## 2026-11-28: dashboard cleanup
+All 🏆 opportunities reviewed (57 open). None could be applied to (expired, other nationalities, accounts/portals, photography or journalism contests, Danish residents only, closed funds). 56 archived (status skip with reason note). Kept visible: A4 Residency Chengdu (deadline 31 Dec, funded; needs Ahmad's photo, Chinese CV and the .doc form). Duplicate A4 listing archived.
