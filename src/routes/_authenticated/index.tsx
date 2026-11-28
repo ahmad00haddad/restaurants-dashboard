@@ -106,6 +106,11 @@ function Home() {
     revenue: won.reduce((s, l) => s + (Number(l.deal_value) || 0), 0),
     pipeline: leads.filter((l) => ["replied", "meeting"].includes(l.status)).reduce((s, l) => s + (Number(l.deal_value) || 0), 0),
   };
+  /** Every lead we actually sent something to (any program), newest first, with how many messages went out. */
+  const contacted = useMemo(() => leads.filter((l) => (last[l.id]?.sent ?? 0) > 0)
+    .map((l) => ({ l, n: last[l.id]!.sent!, at: last[l.id]!.created_at }))
+    .sort((a, b) => b.at.localeCompare(a.at)), [leads, last]);
+  const sentTotal = contacted.reduce((s, c) => s + c.n, 0);
   const todayCount = groups.reply.length + approvals.length + groups.followup.length + groups.nextStep.length + groups.closing.length;
   const go = (v: View) => { setView(v); setLimit(100); setQ(""); };
   const tab = (v: View, label: string, n?: number) => (
@@ -274,6 +279,15 @@ function Home() {
         </details>
         <input ref={fileRef} type="file" accept=".json" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
       </div>
+
+      <details className="mx-4 my-2 w-fit max-w-full rounded border border-border text-xs">
+        <summary className="cursor-pointer px-2 py-1">📇 تواصلنا مع {contacted.length} جهة · {sentTotal} رسالة مُرسلة</summary>
+        <ol className="max-h-48 overflow-auto px-6 py-1 list-decimal">
+          {contacted.map(({ l, n }) => (
+            <li key={l.id}><button className="hover:underline" onClick={() => setSel(l.id)}>{l.name}</button> <span className="text-muted-foreground">({n})</span></li>
+          ))}
+        </ol>
+      </details>
 
       {view === "stats" && !found ? (
         <>

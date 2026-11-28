@@ -38,7 +38,7 @@ export function useLead(id: string | null) {
   });
 }
 
-export type LastMessage = Pick<LeadMessage, "lead_id" | "direction" | "channel" | "created_at">;
+export type LastMessage = Pick<LeadMessage, "lead_id" | "direction" | "channel" | "created_at"> & { sent?: number };
 
 /** The newest real (non-draft) message of every conversation, for the Conversations board. */
 export function useLastMessages() {
@@ -51,7 +51,10 @@ export function useLastMessages() {
         const { data, error } = await db.from("lead_messages").select("lead_id,direction,channel,created_at")
           .eq("draft", false).order("created_at", { ascending: false }).range(from, from + 999);
         if (error) throw error;
-        for (const m of data as LastMessage[]) out[m.lead_id] ??= m;
+        for (const m of data as LastMessage[]) {
+          const cur = (out[m.lead_id] ??= { ...m, sent: 0 });
+          if (m.direction === "out") cur.sent = (cur.sent ?? 0) + 1;
+        }
         if (!data || data.length < 1000) break;
       }
       return out;
