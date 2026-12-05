@@ -88,9 +88,14 @@ def _load():
 
 
 def cached(email):
-    """Reoon's status for this address if asked in the last 30 days, else ''. Never touches the network."""
+    """Reoon's status for this address if asked lately (30 days; 'unknown' 1 day), else ''. Never touches the network."""
     hit = _load().get((email or "").strip().lower())
-    return hit[0] if hit and time.time() - hit[1] < 30 * 86400 else ""
+    s = _fresh(hit)
+    return s if s in REOON else ""
+
+
+def _fresh(hit):
+    return hit[0] if hit and time.time() - hit[1] < (30 if hit[0] in REOON else 1) * 86400 else ""
 
 
 def reoon(email):
@@ -98,15 +103,15 @@ def reoon(email):
     key, email = os.environ.get("REOON_API_KEY"), (email or "").strip().lower()
     if not key or not email:
         return ""
-    s = cached(email)
+    s = _fresh(_load().get(email))
     if s:
-        return s
+        return s if s in REOON else ""
     try:
         s = httpx.get("https://emailverifier.reoon.com/api/v1/verify", params={"email": email, "key": key, "mode": "power"},
                       timeout=60).json().get("status", "")
     except Exception:
         return ""
-    if s not in REOON:  # 'unknown' or an error: ask again next time
+    if s != "unknown" and s not in REOON:  # an error (no credit, bad key): ask again next time
         return ""
     c = _load()
     c[email] = [s, time.time()]
@@ -114,7 +119,7 @@ def reoon(email):
         CACHE.write_text(json.dumps(c), encoding="utf-8")
     except Exception:
         pass
-    return s
+    return s if s in REOON else ""  # 'unknown' is remembered for a day so re-drawn cards do not spend credits
 
 
 def grade(email, confidence=""):
