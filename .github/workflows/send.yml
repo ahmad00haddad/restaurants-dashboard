@@ -33,6 +33,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           SENDER_NAME: ${{ secrets.SENDER_NAME }}
+          REOON_API_KEY: ${{ secrets.REOON_API_KEY }}
           # working hours for normal emails (urgent ones go any time); Monday=0 … Friday=4, Saturday=5
           SEND_HOURS: "9-18"
           OFF_DAYS: "4"

@@ -20,7 +20,7 @@ STATE_FILE = HERE / "state.json"
 
 
 ENV_KEYS = ("SUPABASE_URL", "SUPABASE_KEY", "AGENT_EMAIL", "AGENT_PASSWORD", "GMAIL_USER", "GMAIL_APP_PASSWORD", "SENDER_NAME",
-            "DAILY_CAP", "DAILY_MAX", "RAMP_STEP", "RAMP_DAYS", "RUSH_DAYS", "RUSH_EXTRA", "SEND_HOURS", "OFF_DAYS", "ALLOWED_LINKS", "PACED", "WHATSAPP_NUMBER")
+            "DAILY_CAP", "DAILY_MAX", "RAMP_STEP", "RAMP_DAYS", "RUSH_DAYS", "RUSH_EXTRA", "SEND_HOURS", "OFF_DAYS", "ALLOWED_LINKS", "PACED", "WHATSAPP_NUMBER", "REOON_API_KEY")
 
 
 def load_env():
@@ -35,7 +35,7 @@ def load_env():
 
 
 E = load_env()
-for _k in ("NVIDIA_API_KEY", "OLLAMA_MODEL", "EXA_API_KEY", "WHATSAPP_NUMBER"):  # local_ai reads these from the environment
+for _k in ("NVIDIA_API_KEY", "OLLAMA_MODEL", "EXA_API_KEY", "WHATSAPP_NUMBER", "REOON_API_KEY"):  # local_ai reads these from the environment
     if E.get(_k):
         os.environ[_k] = E[_k]
 _state_lock = threading.RLock()
@@ -763,6 +763,9 @@ def wrong_door(L):
     return "أُغلقت: جهة تشتري بالمناقصات أو عنوان غير مناسب للمراسلة" if e and WRONG_DOOR.search(e) and L.get("status") in ("new", None) and not L.get("signal") else ""  # a live signal (named person, campaign) is worth a try
 
 
+UNFILLED = re.compile(r"\{\{?[^}]*\}\}?|\[\[[^\]]*\]\]|\[(name|company|link|your|insert|اسم|الاسم|الجهة|الرابط)[^\]]*\]|<[A-Z_]+>|xxx", re.I)
+
+
 def gate(m, L):
     """Returns a list of reasons to block. Empty list = safe to send. Any doubt → block."""
     body, subj = m.get("body") or "", m.get("subject") or ""
@@ -772,9 +775,18 @@ def gate(m, L):
         to_, _cc = recipients(L)
         if to_ and PLATFORM_MAIL.search(to_):
             why.append(f"عنوان بريد يخص منصة كبرى وليس العميل ({to_}) — غالباً التقطه الجامع من صفحة خارجية. صحّحه في صفحة العميل")
+        if to_:
+            import emailcheck
+            if emailcheck.grade(to_) == "invalid":
+                why.append(f"الإيميل لن يصل (فشل التحقق): {to_}")
+        first = L.get("status") in ("new", None)
+        if first and not subj.strip():
+            why.append("بلا عنوان (Subject)")
+        if first and len({u.rstrip("/.,") for u in URL.findall(body)}) > 2:
+            why.append("أكثر من رابطين في رسالة أولى")
     if len(body.strip()) < 40:
         why.append("الرسالة قصيرة جداً أو فارغة")
-    if re.search(r"\{\{?[^}]*\}\}?|\[(name|اسم|company|link)[^\]]*\]|<[A-Z_]+>|xxx", body, re.I):
+    if UNFILLED.search(subj) or UNFILLED.search(body):
         why.append("فيها خانة لم تُعبّأ مثل {name}")
     for b in BANNED:
         if b in text:
@@ -846,6 +858,11 @@ def card(m):
         head += f" · تقييم {L['score']}"
     if L.get("signal"):
         head += f"\n🔔 {L['signal']}"
+    if m["channel"] == "email":
+        import emailcheck
+        s = emailcheck.cached(recipients(L)[0])
+        if s:
+            head += f"\n📮 التحقق: {emailcheck.REOON[s]} ({s})"
     if m["channel"] == "email" and email_site_mismatch(L):
         head += f"\n⚠️ انتبه: الإيميل لا يشبه موقعهم ({L.get('website')}) — قد يكون لجهة أخرى. تأكد قبل الموافقة."
     if (m.get("review_note") or "").startswith("🔎"):

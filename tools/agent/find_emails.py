@@ -325,6 +325,10 @@ def hunt(L):
         c = emailcheck.check(e)
         if c["ok"] is False:
             v = {**v, "confidence": "rejected", "why": c["reason"]}
+        else:
+            v = {**v, "grade": emailcheck.grade(e, v.get("confidence"))}
+            if v["grade"] == "invalid":
+                v = {**v, "confidence": "rejected", "why": "Reoon: الصندوق لا يستقبل"}
     return {**base, **v, "candidates": {k: [u for u, _ in x] for k, x in found.items()}}
 
 
@@ -355,6 +359,10 @@ def main():
             return
         v.update(name=L["name"], kind=L["kind"], signal=bool(L["signal"]))
         wrote = False
+        local = (v.get("email") or "").split("@")[0].lower()
+        if re.match(r"(rfq|tenders?|procurement|supply|vendors?|jobs?|careers?|recruit\w*|hr|donat\w*|billing|finance|accounts?|privacy|legal)\b", local) \
+                or re.fullmatch(r"[a-z]{3,}\.[a-z]{3,}|[a-z]\.[a-z]{3,}", local) and not re.search(r"(info|contact|comm|media|press|office|admin|support|hello|jordan|amman|partner|program|country|registry|mail|enquir|inquir)", local):
+            v = {**v, "confidence": "rejected", "why": f"mailbox looks like a procurement desk or a named person ({local})"}
         if v.get("email") and v.get("confidence") in ("high", "medium") and not DRY:
             cur = agent.db.get("leads", select="email,website", id=f"eq.{L['id']}")
             if cur and not cur[0]["email"]:

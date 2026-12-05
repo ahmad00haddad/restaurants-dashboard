@@ -1,9 +1,19 @@
 """Cheap email checks before we send: syntax, disposable domains, role addresses (info@…), and a real MX lookup.
 
 No SMTP probing (unreliable and bad for our own IP). A missing MX record = the domain cannot receive mail = sure bounce.
+With REOON_API_KEY set, Reoon also checks the single inbox (grade()); without it nothing leaves this machine except the DNS question.
 """
+import json
+import os
 import re
+import time
+from pathlib import Path
+
 import httpx
+
+CACHE = Path(__file__).parent / "verify_cache.json"  # gitignored: it holds addresses
+REOON = {"safe": "verified", "invalid": "invalid", "disabled": "invalid", "disposable": "invalid", "spamtrap": "invalid",
+         "catch_all": "risky", "role_account": "risky", "inbox_full": "risky"}
 
 ROLE = {"info", "contact", "contactus", "hello", "admin", "office", "support", "sales", "enquiries", "inquiries", "mail", "reception",
         "hr", "jobs", "careers", "press", "media", "booking", "bookings", "reservations", "service", "customerservice", "webmaster", "noreply", "no-reply"}
@@ -68,3 +78,51 @@ def check(email):
         return {"ok": False, "role": True, "reason": "عنوان عام لمنظمة دولية كبيرة: يصل غالباً لخدمة الداعمين وليس لفريق الأردن، ابحث عن شخص بالاسم"}
     ok = has_mx(domain)
     return {"ok": ok, "role": local.replace(".", "") in ROLE, "reason": "" if ok is not False else "النطاق لا يستقبل بريداً (لا MX)"}
+
+
+def _load():
+    try:
+        return json.loads(CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def cached(email):
+    """Reoon's status for this address if asked in the last 30 days, else ''. Never touches the network."""
+    hit = _load().get((email or "").strip().lower())
+    return hit[0] if hit and time.time() - hit[1] < 30 * 86400 else ""
+
+
+def reoon(email):
+    """Reoon's status ('safe', 'catch_all', 'invalid'…) or '' when there is no key, no credit or no answer."""
+    key, email = os.environ.get("REOON_API_KEY"), (email or "").strip().lower()
+    if not key or not email:
+        return ""
+    s = cached(email)
+    if s:
+        return s
+    try:
+        s = httpx.get("https://emailverifier.reoon.com/api/v1/verify", params={"email": email, "key": key, "mode": "power"},
+                      timeout=60).json().get("status", "")
+    except Exception:
+        return ""
+    if s not in REOON:  # 'unknown' or an error: ask again next time
+        return ""
+    c = _load()
+    c[email] = [s, time.time()]
+    try:
+        CACHE.write_text(json.dumps(c), encoding="utf-8")
+    except Exception:
+        pass
+    return s
+
+
+def grade(email, confidence=""):
+    """'verified' | 'risky' | 'guess' | 'invalid'. Only Reoon's 'safe' is verified. Without its answer an address is
+    'risky' (deliverable domain, inbox not checked) or 'guess' (weak source too)."""
+    if check(email)["ok"] is False:
+        return "invalid"
+    s = reoon(email)
+    if s:
+        return REOON[s]
+    return "guess" if confidence in ("low", "none") else "risky"

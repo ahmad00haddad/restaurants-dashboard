@@ -1,3 +1,4 @@
 agent.env
 state.json
+verify_cache.json
 .venv/
