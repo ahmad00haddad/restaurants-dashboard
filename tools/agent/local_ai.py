@@ -264,6 +264,47 @@ def _exa(query, n=8):
     return "".join(c.get("text", "") for c in data.get("result", {}).get("content", []))
 
 
+_ddg_state = {"next": 0.0, "lock": __import__("threading").Lock()}
+
+
+def _ddg(query, n=8):
+    """DuckDuckGo's HTML page in Exa's text format ('Title:' / 'URL:' blocks), one call every 8 s, no key, no credit.
+    Empty when it shows a bot challenge (then it rests 10 minutes)."""
+    import html as _html
+    from urllib.parse import unquote
+    with _ddg_state["lock"]:
+        if _ddg_state["next"] - time.time() > 30:
+            return ""  # resting after a challenge
+        time.sleep(max(0, _ddg_state["next"] - time.time()))
+        _ddg_state["next"] = time.time() + 8
+    try:
+        r = httpx.post("https://html.duckduckgo.com/html/", data={"q": query}, timeout=25,
+                       headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"})
+    except Exception:
+        return ""
+    out = []
+    for m in re.finditer(r'result__a" href="([^"]+)"[^>]*>(.*?)</a>.*?result__snippet[^>]*>(.*?)</a>', r.text, re.S):
+        url = m.group(1)
+        if "uddg=" in url:
+            url = unquote(re.search(r"uddg=([^&]+)", url).group(1))
+        clean = lambda s: _html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+        out.append(f"Title: {clean(m.group(2))}\nURL: {url}\n{clean(m.group(3))}\n")
+    if not out and "result--no-result" not in r.text:
+        _ddg_state["next"] = time.time() + 600
+    return "\n---\n".join(out[:n])
+
+
+def _search(query, n=8):
+    """Exa first; when Exa is rate-limited, DuckDuckGo carries the search. Raises ExaLimit only when both are unavailable."""
+    try:
+        return _exa(query, n)
+    except ExaLimit:
+        text = _ddg(query, n)
+        if text:
+            return text
+        raise
+
+
 def find_people(L, model, limit=3):
     """Candidate decision makers: [{name, role, url, top, status:'unverified'}]. Every name must appear verbatim in the search
     text and pass the staleness filter. Still candidates, never facts: a human checks before anyone is addressed by name."""

@@ -76,7 +76,7 @@ def _snippets(query, n=8):
     """[(url, published 'YYYY-MM-DD' or '', text)] from Exa."""
     global limited
     try:
-        text = local_ai._exa(query, n)
+        text = local_ai._search(query, n)
     except local_ai.ExaLimit:
         limited = True
         return []

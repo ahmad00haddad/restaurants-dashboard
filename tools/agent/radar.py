@@ -259,7 +259,7 @@ def scan(db, model, log=print, limit_queries=None):
         if limit_queries and n >= limit_queries:
             break
         try:
-            text = local_ai._exa(q.format(y=Y), n=8)
+            text = local_ai._search(q.format(y=Y), n=8)
         except local_ai.ExaLimit:
             log("radar: search limit reached, will continue next time")
             break
