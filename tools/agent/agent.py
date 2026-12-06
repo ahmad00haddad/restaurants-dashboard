@@ -719,7 +719,7 @@ def allowed_urls():
     """Only Ahmad's own bodies of work may be linked: his site, his Behance profile and the example projects in the templates."""
     if not _allowed["urls"]:
         import lookalike
-        links = BUILTIN_LINKS + "," + ",".join(s["work"] for s in lookalike.SEGMENTS.values()) + "," + (E.get("ALLOWED_LINKS") or "")
+        links = BUILTIN_LINKS + "," + ",".join(s["work"] for s in lookalike.SEGMENTS.values()) + "," + (E.get("ALLOWED_LINKS") or "") + "," + ",".join(w["url"] for w in load_works())
         _allowed["urls"] = {u.strip().lower().replace("https://", "").replace("http://", "").replace("www.", "").rstrip("/") for u in links.split(",") if u.strip()}
     return _allowed["urls"]
 
@@ -890,11 +890,52 @@ def card(m):
     return f"{head}{subj}\n────────\n{m['body']}"
 
 
+WORKS_FILE = Path(__file__).with_name("works.json")
+SITE_URLS = ("ahmadhaddad.lovable.app", "faiihouse.lovable.app", "behance.net/ahmad00haddad", "behance.com/ahmad00haddad", "nas-irbid.lovable.app")
+URL_RX = re.compile(r"https?://[^\s<>\"]+")
+
+
+def load_works():
+    try:
+        return json.loads(WORKS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+
+def save_works(w):
+    WORKS_FILE.write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
+    _allowed["urls"] = None  # the send gate re-reads the catalogue
+
+
+def work_url_in(text):
+    """The film link inside a message: the first link that is not his site or Behance profile."""
+    for u in URL_RX.findall(text or ""):
+        if not any(x in u.lower() for x in SITE_URLS):
+            return u.rstrip(".,)")
+    return None
+
+
+def swap_work(text, new_url):
+    """Replace the paragraph holding the film link (lead-in line + link) by a neutral lead-in + the chosen film. None = no film link found."""
+    old = work_url_in(text)
+    if not old:
+        return None
+    ar = len(re.findall(r"[؀-ۿ]", text)) > len(re.findall(r"[A-Za-z]", text))
+    lead = "وهذا مثال على ما صوّرته:" if ar else "An example of what I filmed:"
+    paras = text.split("\n\n")
+    for i, p in enumerate(paras):
+        if old in p:
+            paras[i] = f"{lead}\n{new_url}"
+            return "\n\n".join(paras)
+    return None
+
+
 def buttons(mid):
     return {"inline_keyboard": [[{"text": "✅ أرسل", "callback_data": f"ok:{mid}"},
                                  {"text": "⚡ الآن", "callback_data": f"now:{mid}"},
                                  {"text": "✏️ عدّل", "callback_data": f"ed:{mid}"},
-                                 {"text": "❌ ارفض", "callback_data": f"no:{mid}"}]]}
+                                 {"text": "❌ ارفض", "callback_data": f"no:{mid}"}],
+                                [{"text": "🎬 غيّر الفيلم", "callback_data": f"wk:{mid}"}]]}
 
 
 _push_lock = threading.Lock()
@@ -1065,12 +1106,48 @@ def send_site_approved():
             say(f"⚠️ {e}")
 
 
+def work_picker(q, action, arg):
+    """🎬 on a card: list his films as buttons; picking one swaps the film link in the draft and in the card, in place."""
+    chat, tg_mid = STATE["chat"], q["message"]["message_id"]
+    works = load_works()
+    if action == "wk":
+        rows, row = [], []
+        for i, w in enumerate(works[:30]):
+            row.append({"text": w["label"][:28], "callback_data": f"wp:{arg}:{i}"})
+            if len(row) == 2:
+                rows.append(row); row = []
+        rows += ([row] if row else []) + [[{"text": "↩️ رجوع", "callback_data": f"wb:{arg}"}]]
+        tg("editMessageReplyMarkup", chat_id=chat, message_id=tg_mid, reply_markup={"inline_keyboard": rows})
+        return
+    mid, _, idx = arg.rpartition(":")
+    try:
+        w = works[int(idx)]
+        m = db.get("lead_messages", select="id,body,review", id=f"eq.{mid}")[0]
+        if m["review"] != "pending":
+            return say("⚠️ هذه الرسالة لم تعد معلّقة")
+        body = swap_work(m["body"], w["url"])
+        if not body:
+            tg("editMessageReplyMarkup", chat_id=chat, message_id=tg_mid, reply_markup=buttons(mid))
+            return say("⚠️ ما وجدت رابط فيلم في هذه المسودة لأستبدله. استخدم ✏️ عدّل")
+        db.patch("lead_messages", {"id": mid}, {"body": body})
+        text = swap_work(q["message"].get("text") or "", w["url"]) or (q["message"].get("text") or "")
+        tg("editMessageText", chat_id=chat, message_id=tg_mid, text=text[:4096], disable_web_page_preview=True, reply_markup=buttons(mid))
+        say(f"🎬 بدّلت الفيلم إلى: {w['label']}")
+    except Exception as e:
+        say(f"⚠️ {e}")
+
+
 def on_callback(q):
     if str(q["message"]["chat"]["id"]) != str(STATE.get("chat")):
         return
     action, mid = q["data"].split(":", 1)
+    if action == "wb":  # back from the film list
+        tg("answerCallbackQuery", callback_query_id=q["id"])
+        return tg("editMessageReplyMarkup", chat_id=STATE["chat"], message_id=q["message"]["message_id"], reply_markup=buttons(mid))
     tg_mid = q["message"]["message_id"]
     tg("answerCallbackQuery", callback_query_id=q["id"], text="⏳")  # instantly, so Telegram never times out
+    if action in ("wk", "wp"):
+        return work_picker(q, action, mid)
     try:
         if action in ("ok", "now"):
             try:
@@ -1121,6 +1198,24 @@ def on_text(msg):
         say(f"في الانتظار: {n}")
         db.req("PATCH", "lead_messages", {"review": "eq.pending"}, {"tg_message_id": None})
         push_pending()
+    elif text == "/works":
+        w = load_works()
+        say("🎬 أفلامك في القائمة:\n" + "\n".join(f"{i + 1}. {x['label']}\n{x['url']}" for i, x in enumerate(w)) +
+            "\n\nللإضافة: /addwork الرابط | الاسم\nللحذف: /delwork الرقم")
+    elif text.startswith("/addwork"):
+        url, _, label = text[8:].strip().partition("|")
+        url, label = url.strip(), label.strip()
+        if not url.startswith("http") or not label:
+            say("الصيغة: /addwork https://... | اسم الفيلم")
+        else:
+            w = load_works(); w.append({"label": label, "url": url}); save_works(w)
+            say(f"✅ أضفت «{label}». عندك الآن {len(w)} فيلماً.")
+    elif text.startswith("/delwork"):
+        w = load_works()
+        try:
+            gone = w.pop(int(text[8:].strip()) - 1); save_works(w); say(f"🗑 حذفت «{gone['label']}»")
+        except Exception:
+            say("الصيغة: /delwork الرقم (الأرقام من /works)")
     elif text == "/analyze":
         left = len(db.get("leads", select="id", profile="is.null", deleted_at="is.null", limit="2000"))
         say(f"🧠 التحليل المحلي ({_local['model'] or 'متوقف — Ollama غير شغّال'}): حلّلت {_local['done']} منذ التشغيل، وبقي {left}")
