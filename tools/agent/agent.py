@@ -1597,7 +1597,7 @@ def main():
                 STATE["radar_day"] = today  # once a day
                 save_state()
                 threading.Thread(target=run_radar, daemon=True).start()
-            if STATE.get("chat") and datetime.now().hour >= report_hour and STATE.get("fu_day") != today and not STATE.get("paused"):
+            if STATE.get("chat") and datetime.now().hour >= report_hour and STATE.get("fu_day") != today and not STATE.get("paused") and E.get("AUTO_FOLLOWUPS") == "1":  # off until the follow-up text matches his voice
                 STATE["fu_day"] = today  # once a day
                 save_state()
                 try:
