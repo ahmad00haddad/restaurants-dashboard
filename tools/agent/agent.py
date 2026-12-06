@@ -126,9 +126,22 @@ db = DB()
 TG = f"https://api.telegram.org/bot{E.get('TELEGRAM_TOKEN', '')}/"
 
 
+TG_PROXY = E.get("TELEGRAM_PROXY", "http://127.0.0.1:12334")  # local VPN proxy; "" = direct only
+
+
+def _tg_post(method, p):
+    # VPN runs as a local proxy (not system-wide): try it first, then direct
+    for proxy in ([TG_PROXY] if TG_PROXY else []) + [None]:
+        try:
+            return httpx.post(TG + method, json=p, timeout=70, proxy=proxy)
+        except Exception as e:
+            err = e
+    raise err
+
+
 def tg(method, **p):
     try:
-        r = httpx.post(TG + method, json=p, timeout=70)
+        r = _tg_post(method, p)
         j = r.json()
     except Exception as e:  # Telegram is blocked without a VPN: never let it stop sending, inbox sync or bounces
         log("telegram unreachable", method, str(e)[:100])
