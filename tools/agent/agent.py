@@ -1525,6 +1525,30 @@ def draft_opportunities():
         log(f"🔔 opportunity {L['name']}: first email queued for writing")
 
 
+def draft_followups(limit=3, dry=False):
+    """The one gracious follow-up (local_ai mode "followup") was never queued by anything: 240+ contacted leads sat past their date.
+    Queue a few per day, best score first. Drafts only: each waits for Ahmad's approval. Small number on purpose (Telegram stays short)."""
+    today = date.today().isoformat()
+    leads = db.get("leads", select="id,name,score,email,next_action_at,source", status="eq.contacted", followups="eq.0", deleted_at="is.null",
+                   kind="in.(ngo,org)", next_action_at=f"lte.{today}", order="score.desc", limit="60")
+    bounced = set(STATE.get("bounces", {}))
+    leads = [L for L in leads if (L.get("email") or "").lower() not in bounced and L.get("source") != "opportunities"
+             and not re.match(r"(tender|job|career|hr|procurement|recruit|donation|donate)", (L.get("email") or "").lower())]  # signal leads were written for one call, not a follow-up
+    out = []
+    for L in leads:
+        if len(out) >= limit:
+            break
+        if db.get("lead_messages", select="id", lead_id=f"eq.{L['id']}", direction="eq.in", limit="1"):
+            continue  # they answered once: that is a reply, not a follow-up
+        if db.get("lead_messages", select="id", lead_id=f"eq.{L['id']}", draft="eq.true", review="in.(write,pending,approved,sending)", limit="1"):
+            continue
+        out.append(L)
+        if not dry:
+            db.req("POST", "lead_messages", body={"lead_id": L["id"], "channel": "email", "direction": "out", "draft": True, "review": "write", "body": ""})
+            log(f"follow-up queued for writing: {L['name']}")
+    return out
+
+
 def main():
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=learn_backlog, daemon=True).start()
@@ -1573,6 +1597,13 @@ def main():
                 STATE["radar_day"] = today  # once a day
                 save_state()
                 threading.Thread(target=run_radar, daemon=True).start()
+            if STATE.get("chat") and datetime.now().hour >= report_hour and STATE.get("fu_day") != today and not STATE.get("paused"):
+                STATE["fu_day"] = today  # once a day
+                save_state()
+                try:
+                    draft_followups()
+                except Exception as e:
+                    log("follow-up queue failed:", str(e)[:150])
         except Exception as e:
             log("error:", e)
             traceback.print_exc()
