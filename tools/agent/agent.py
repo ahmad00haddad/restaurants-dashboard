@@ -147,7 +147,7 @@ def tg(method, **p):
         log("telegram unreachable", method, str(e)[:100])
         time.sleep(5)
         return None
-    if not j.get("ok"):
+    if not j.get("ok") and "query is too old" not in str(j.get("description")):  # a button pressed while the agent was busy/off: its action still runs
         log("telegram error", method, j.get("description"))
     return j.get("result")
 
