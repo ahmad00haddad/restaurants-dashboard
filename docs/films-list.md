@@ -18,7 +18,7 @@
 
 ## المشطوبة (للاسترجاع)
 
-النص الكامل الجديد لحقل البورتفوليو في الإعدادات: `docs/films-portfolio-paste.txt` (لم يُحفظ في الداشبورد بعد).
+النص الكامل الجديد لحقل البورتفوليو في الإعدادات: `docs/films-portfolio-paste.txt` (يُطبَّق عبر migration 20261207120000).
 
 ```
 Do you remember me? | https://www.behance.net/gallery/225987725/_ | short film, people story, elderly, documentary style
