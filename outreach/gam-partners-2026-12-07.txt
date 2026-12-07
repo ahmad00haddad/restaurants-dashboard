@@ -1,7 +1,7 @@
 Community Jameel|org|https://www.communityjameel.org|مسابقة "إعادة ابتكار المدن" للطلاب والمدارس مع الأمانة وC40
 C40 Cities|org|https://www.c40.org|مسابقة إعادة ابتكار المدن والعمل المناخي
-Holcim Foundation|org|https://www.holcimfoundation.org|وردت ضمن مسابقة C40 للشباب
-Gensler|brand|https://www.gensler.com|وردت ضمن مسابقة C40 للشباب
+Holcim Foundation|org|https://www.holcimfoundation.org|ورد في منشورات الأمانة
+Gensler|brand|https://www.gensler.com|ورد في منشورات الأمانة
 Mais Al Ward (ميس الورد)|brand||شريك مسابقة "المدارس تعيد ابتكار المدن" (Minecraft Education)
 Queen Rania Foundation (مؤسسة الملكة رانيا)|ngo|https://www.qrf.org|مسابقة المدارس وMinecraft Education
 مركز الملكة رانيا لتكنولوجيا التعليم والمعلومات|org|https://www.qrc.jo|مسابقة المدارس تعيد ابتكار المدن
@@ -127,7 +127,7 @@ Dream Way Tours|brand||ورد في منشورات الأمانة
 Pikasso Jordan|brand|https://pikasso.com|إعلان وشراكة
 Fairmont Amman|brand|https://www.fairmont.com/amman|ورد في منشورات الأمانة
 Grand Hyatt Amman|brand|https://www.hyatt.com|ورد في منشورات الأمانة
-W Amman|brand|https://www.marriott.com|مشروع البرج
+W Amman|brand|https://www.marriott.com|ورد في منشورات الأمانة
 البنك العربي (Arab Bank) المسؤولية الاجتماعية|brand|https://www.arabbank.jo|افتتاح ومبادرات
 بنك الاتحاد|brand|https://www.bankaletihad.com|حديقة ومبادرات
 بنك الأردن|brand|https://www.bankofjordan.com|اتفاقية دعم
@@ -146,3 +146,13 @@ Luminus Technical University College|org|https://ltuc.com|تعاون
 الهيئة الملكية الأردنية للأفلام|org|https://film.jo|ورد في منشورات الأمانة
 Radio Hala / هلا أخبار|org||تغطية وإعلام
 المسرح الحر (مهرجان ليالي المسرح الحر الدولي)|ngo||مهرجان مسرحي
+Orange Jordan (أورانج الأردن)|brand|https://www.orange.jo|ورد في منشورات الأمانة
+شركة الأسواق الحرة الأردنية|brand|https://www.jdfs.com.jo|ورد في منشورات الأمانة
+البريد الأردني|brand|https://www.jordanpost.com.jo|ورد في منشورات الأمانة
+Philadelphia Pharmaceuticals (فلادلفيا للأدوية)|brand||ورد في منشورات الأمانة
+أبو غلوس للسيراميك والبورسلان|brand||ورد في منشورات الأمانة
+E&E Pharma Jordan|brand||ورد في منشورات الأمانة
+Marouf Coffee Jordan (معروف للقهوة)|brand||ورد في منشورات الأمانة
+Volkswagen Jordan|brand||ورد في منشورات الأمانة
+شركة ضفاف للتمور|brand||ورد في منشورات الأمانة
+German Energy Agency dena|org|https://www.dena.de|وكالة الطاقة الألمانية، نقاش مع الأمانة

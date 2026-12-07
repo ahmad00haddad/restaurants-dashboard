@@ -1,149 +1,163 @@
 ﻿name,kind,website,relation,email,confidence,lead_status,matched
-Community Jameel,org,https://www.communityjameel.org,"مسابقة ""إعادة ابتكار المدن"" للطلاب والمدارس مع الأمانة وC40",info@communityjameel.org,high,,
+Community Jameel,org,https://www.communityjameel.org,"مسابقة ""إعادة ابتكار المدن"" للطلاب والمدارس مع الأمانة وC40",info@communityjameel.org,,new,Community Jameel
 C40 Cities,org,https://www.c40.org,مسابقة إعادة ابتكار المدن والعمل المناخي,rkamau@c40.org,,contacted,C40 Cities
-Holcim Foundation,org,https://www.holcimfoundation.org,وردت ضمن مسابقة C40 للشباب,info@holcimfoundation.org,high,,
-Gensler,brand,https://www.gensler.com,وردت ضمن مسابقة C40 للشباب,info@gensler.com,medium,,
+Holcim Foundation,org,https://www.holcimfoundation.org,ورد في منشورات الأمانة,info@holcimfoundation.org,,new,Holcim Foundation
+Gensler,brand,https://www.gensler.com,ورد في منشورات الأمانة,info@gensler.com,,new,Gensler
 Mais Al Ward (ميس الورد),brand,,"شريك مسابقة ""المدارس تعيد ابتكار المدن"" (Minecraft Education)",info@maysalward.com,high,,
 Queen Rania Foundation (مؤسسة الملكة رانيا),ngo,https://www.qrf.org,مسابقة المدارس وMinecraft Education,info@qrf.org,,contacted,Queen Rania Foundation
-مركز الملكة رانيا لتكنولوجيا التعليم والمعلومات,org,https://www.qrc.jo,مسابقة المدارس تعيد ابتكار المدن,,,,
+مركز الملكة رانيا لتكنولوجيا التعليم والمعلومات,org,https://www.qrc.jo,مسابقة المدارس تعيد ابتكار المدن,,,new,مركز الملكة رانيا لتكنولوجيا التعليم والمعلومات
 Zain Jordan (زين الأردن),brand,https://www.jo.zain.com,رعاية ومبادرات مشتركة مع الأمانة,info@jo.zain.com,high,,
 Umniah (أمنية),brand,https://www.umniah.com,ورد ضمن شراكات الأمانة,online@umniah.com,,new,أمنية
-Zain Innovation Campus ZINC,org,https://www.zinc.jo,ورد في منشورات الأمانة,cer@jo.zain.com,medium,new,Zain Innovation Campus (ZINC)
-GIZ Jordan (الوكالة الألمانية للتعاون الدولي),org,https://www.giz.de/en/worldwide/360.html,مشاريع النفايات والمياه والطاقة مع الأمانة,,,,
-KOICA Jordan (كويكا),org,https://www.koica.go.kr,تعاون فني مع الأمانة,,,,
-JICA Jordan (الوكالة اليابانية للتعاون الدولي),org,https://www.jica.go.jp/jordan,تعاون وبحث مشاريع مع الأمانة,,,,
-Agence Française de Développement AFD Jordan,org,https://www.afd.fr,وردت في منشورات الأمانة,afdamman@afd.fr,high,,
-AECID Spanish Cooperation Jordan (الوكالة الإسبانية),org,https://www.aecid.es,تعاون مع الأمانة,centro.informacion@aecid.es,high,,
+Zain Innovation Campus ZINC,org,https://www.zinc.jo,ورد في منشورات الأمانة,cer@jo.zain.com,held,new,Zain Innovation Campus (ZINC)
+GIZ Jordan (الوكالة الألمانية للتعاون الدولي),org,https://www.giz.de/en/worldwide/360.html,مشاريع النفايات والمياه والطاقة مع الأمانة,,,new,GIZ Jordan (الوكالة الألمانية للتعاون الدولي)
+KOICA Jordan (كويكا),org,https://www.koica.go.kr,تعاون فني مع الأمانة,,,new,KOICA Jordan (كويكا)
+JICA Jordan (الوكالة اليابانية للتعاون الدولي),org,https://www.jica.go.jp/jordan,تعاون وبحث مشاريع مع الأمانة,,,new,JICA Jordan (الوكالة اليابانية للتعاون الدولي)
+Agence Française de Développement AFD Jordan,org,https://www.afd.fr,وردت في منشورات الأمانة,afdamman@afd.fr,,new,Agence Française de Développement AFD Jordan
+AECID Spanish Cooperation Jordan (الوكالة الإسبانية),org,https://www.aecid.es,تعاون مع الأمانة,centro.informacion@aecid.es,,new,AECID Spanish Cooperation Jordan (الوكالة الإسبانية)
 AICS Amman Italian Agency for Development Cooperation,org,https://amman.aics.gov.it,دعم برنامج مع الأمانة,,,contacted,Italian Agency For Development Cooperation AICS Amman
-European Union Delegation to Jordan,org,https://www.eeas.europa.eu/delegations/jordan_en,تمويل مشاريع مع الأمانة,delegation-jordan@eeas.europa.eu,high,,
-EBRD Jordan (البنك الأوروبي لإعادة الإعمار والتنمية),org,https://www.ebrd.com/jordan.html,برنامج المدن الخضراء,media@ebrd.com,medium,,
-World Bank Jordan (البنك الدولي),org,https://www.worldbank.org/en/country/jordan,مشاريع وورش مع الأمانة,ndarweesh@worldbankgroup.org,high,,
-IFC Jordan (مؤسسة التمويل الدولية),org,https://www.ifc.org,تعاون مع الأمانة,partnerwithus@ifc.org,high,,
-European Investment Bank (بنك الاستثمار الأوروبي),org,https://www.eib.org,إعداد دراسة للأمانة,,,,
-KfW Jordan,org,https://www.kfw-entwicklungsbank.de,تمويل مشاريع,kfw.amman@kfw.de,high,,
+European Union Delegation to Jordan,org,https://www.eeas.europa.eu/delegations/jordan_en,تمويل مشاريع مع الأمانة,delegation-jordan@eeas.europa.eu,,new,European Union Delegation to Jordan
+EBRD Jordan (البنك الأوروبي لإعادة الإعمار والتنمية),org,https://www.ebrd.com/jordan.html,برنامج المدن الخضراء,media@ebrd.com,,new,EBRD Jordan (البنك الأوروبي لإعادة الإعمار والتنمية)
+World Bank Jordan (البنك الدولي),org,https://www.worldbank.org/en/country/jordan,مشاريع وورش مع الأمانة,ndarweesh@worldbankgroup.org,held,,
+IFC Jordan (مؤسسة التمويل الدولية),org,https://www.ifc.org,تعاون مع الأمانة,partnerwithus@ifc.org,,new,IFC Jordan (مؤسسة التمويل الدولية)
+European Investment Bank (بنك الاستثمار الأوروبي),org,https://www.eib.org,إعداد دراسة للأمانة,,,new,European Investment Bank (بنك الاستثمار الأوروبي)
+KfW Jordan,org,https://www.kfw-entwicklungsbank.de,تمويل مشاريع,kfw.amman@kfw.de,,new,KfW Jordan
 UNDP Jordan,org,https://www.undp.org/jordan,برامج مشتركة مع الأمانة,media.hub.rbas@undp.org,,contacted,UNDP RBAS Regional Hub
-UN-Habitat Jordan,org,https://unhabitat.org/jordan,مشاريع التخطيط الحضري مع الأمانة,unhabitat-jordan@un.org,high,,
+UN-Habitat Jordan,org,https://unhabitat.org/jordan,مشاريع التخطيط الحضري مع الأمانة,unhabitat-jordan@un.org,held,new,UN-Habitat Jordan
 UNICEF Jordan,org,https://www.unicef.org/jordan,حملات وبرامج مع الأمانة,amman@unicef.org,,new,UNICEF Jordan Country Office
-UNESCO Amman,org,https://www.unesco.org/en/fieldoffice/amman,مبادرة مدن الدراية الإعلامية,amman@unesco.org,high,,
-World Health Organization Jordan,org,https://www.emro.who.int/countries/jor/index.html,مبادرة المدن الصحية,emwrojor@who.int,high,,
+UNESCO Amman,org,https://www.unesco.org/en/fieldoffice/amman,مبادرة مدن الدراية الإعلامية,amman@unesco.org,,new,UNESCO Amman
+World Health Organization Jordan,org,https://www.emro.who.int/countries/jor/index.html,مبادرة المدن الصحية,emwrojor@who.int,held,new,World Health Organization Jordan
 FAO Jordan,org,https://www.fao.org/jordan,وردت في منشورات الأمانة,fao-jo@fao.org,high,,
 ILO Jordan,org,https://www.ilo.org,مشاريع حدائق وتشغيل,,,,
-UNIDO Jordan,org,https://www.unido.org,مشاريع النمو الأخضر,office.jordan@unido.org,high,,
-UNEP West Asia,org,https://www.unep.org,وردت في منشورات الأمانة,unep-westasia@un.org,high,,
+UNIDO Jordan,org,https://www.unido.org,مشاريع النمو الأخضر,office.jordan@unido.org,,new,UNIDO Jordan
+UNEP West Asia,org,https://www.unep.org,وردت في منشورات الأمانة,unep-westasia@un.org,held,new,UNEP West Asia
 Global Green Growth Institute Jordan GGGI,org,https://gggi.org,منتدى النقل الكهربائي والنمو الأخضر,infojordan@gggi.org,,contacted,GGGI Jordan
-USAID Jordan,org,,وردت في منشورات الأمانة,,,,
-Bloomberg Philanthropies,org,https://www.bloomberg.org,شراكة المدن الصحية,communications@bloomberg.org,high,,
-Vital Strategies,ngo,https://www.vitalstrategies.org,شراكة المدن الصحية,info@vitalstrategies.org,high,,
-Rosa Luxemburg Stiftung Palestine & Jordan,ngo,https://www.rosalux.ps,مبادرة بلديتي,info.ramallah@rosalux.org,high,,
-Friedrich-Ebert-Stiftung Jordan,ngo,https://jordan.fes.de,فعالية مشتركة,amman@fes.de,high,,
+USAID Jordan,org,,وردت في منشورات الأمانة,,,new,USAID Jordan
+Bloomberg Philanthropies,org,https://www.bloomberg.org,شراكة المدن الصحية,communications@bloomberg.org,,new,Bloomberg Philanthropies
+Vital Strategies,ngo,https://www.vitalstrategies.org,شراكة المدن الصحية,info@vitalstrategies.org,,new,Vital Strategies
+Rosa Luxemburg Stiftung Palestine & Jordan,ngo,https://www.rosalux.ps,مبادرة بلديتي,info.ramallah@rosalux.org,,new,Rosa Luxemburg Stiftung Palestine & Jordan
+Friedrich-Ebert-Stiftung Jordan,ngo,https://jordan.fes.de,فعالية مشتركة,amman@fes.de,held,new,Friedrich-Ebert-Stiftung Jordan
 Save the Children Jordan (انقاذ الطفل),ngo,https://jordan.savethechildren.net,برنامج بتمويل مشترك,info.jordan@savethechildren.org,,contacted,Save The Children Jordan
-HelpAge International Jordan,ngo,https://www.helpage.org,برنامج كبار السن,info@helpage.org,medium,,
+HelpAge International Jordan,ngo,https://www.helpage.org,برنامج كبار السن,info@helpage.org,,new,HelpAge International Jordan
 Anera Jordan,ngo,https://www.anera.org,تعاون مع الأمانة,anerajordan@anera.org,,contacted,Anera Jordan
 International Rescue Committee Jordan IRC,ngo,https://www.rescue.org,ورد في منشورات الأمانة,donorservices@rescue.org,,contacted,International Rescue Committee (IRC) - Jordan
-HAVA Habibi Valtiberina Jordan,ngo,,برنامج قلب عمّان للتدريب المهني,info@associazionehabibi.org,high,,
+HAVA Habibi Valtiberina Jordan,ngo,,برنامج قلب عمّان للتدريب المهني,info@associazionehabibi.org,,new,HAVA Habibi Valtiberina Jordan
 Arab Renaissance for Democracy and Development ARDD (النهضة العربية),ngo,https://ardd-jo.org,مذكرة تفاهم مع الموئل بمشاركة الأمانة,communication@ardd-jo.org,,contacted,Arab Renaissance for Democracy and Development (ARDD)
-NOUR Foundation (مؤسسة نور للإغاثة والتنمية),ngo,,وردت في منشورات الأمانة,,,,
-Let's Food,ngo,,منظمة غير ربحية، مبادرة غذاء,anna.faucher@letsfoodcities.org,medium,,
-IIED International Institute for Environment and Development,org,https://www.iied.org,ورد في منشورات الأمانة,inforequest@iied.org,high,,
-UCLG-MEWA,org,https://uclg-mewa.org,شبكة المدن,uclg-mewa@uclg-mewa.org,high,,
-ICLEI,org,https://iclei.org,شبكة المدن,iclei.ws@iclei.org,high,,
-Metropolis,org,https://www.metropolis.org,شبكة المدن الكبرى,communication@metropolis.org,high,,
-Arab Towns Organization (منظمة المدن العربية),org,https://www.ato.net,مؤتمرات المدن,ato@ato.net,high,,
-المعهد العربي لإنماء المدن,org,https://araburban.org,تعاون وتدريب,info@araburban.org,high,,
+NOUR Foundation (مؤسسة نور للإغاثة والتنمية),ngo,,وردت في منشورات الأمانة,,,new,NOUR Foundation (مؤسسة نور للإغاثة والتنمية)
+Let's Food,ngo,,منظمة غير ربحية، مبادرة غذاء,anna.faucher@letsfoodcities.org,held,new,Let's Food
+IIED International Institute for Environment and Development,org,https://www.iied.org,ورد في منشورات الأمانة,inforequest@iied.org,,new,IIED International Institute for Environment and Development
+UCLG-MEWA,org,https://uclg-mewa.org,شبكة المدن,uclg-mewa@uclg-mewa.org,,new,UCLG-MEWA
+ICLEI,org,https://iclei.org,شبكة المدن,iclei.ws@iclei.org,,new,ICLEI
+Metropolis,org,https://www.metropolis.org,شبكة المدن الكبرى,communication@metropolis.org,,new,Metropolis
+Arab Towns Organization (منظمة المدن العربية),org,https://www.ato.net,مؤتمرات المدن,ato@ato.net,,new,Arab Towns Organization (منظمة المدن العربية)
+المعهد العربي لإنماء المدن,org,https://araburban.org,تعاون وتدريب,info@araburban.org,,new,المعهد العربي لإنماء المدن
 Accessible Jordan (الأردن للجميع),ngo,https://accessiblejordan.com,إمكانية الوصول,info@accessiblejordan.com,high,,
 مؤسسة عبد الحميد شومان,ngo,https://shoman.org,حملات القراءة والثقافة مع الأمانة,mainlibrary@shoman.org.jo,,contacted,Abdul Hameed Shoman Foundation
 مؤسسة ولي العهد,ngo,https://cpf.jo,برامج شبابية,info@cpf.jo,,new,مؤسسة ولي العهد
-مؤسسة الملك الحسين,ngo,https://www.kinghusseinfoundation.org,إطلاق مبادرات,info@ifh.org.jo,,contacted,King Hussein Foundation
-مؤسسة نور الحسين,ngo,https://nooralhusseinfoundation.org,تعاون مع الأمانة,,,,
-مؤسسة الحسين للسرطان,ngo,https://www.khcf.jo,إشراك موظفي الأمانة,info@khcf.jo,high,,
-الجمعية الملكية للتوعية الصحية,ngo,https://rhas.org.jo,المدن الصحية,info@rhas.org.jo,high,,
+مؤسسة الملك الحسين,ngo,https://www.kinghusseinfoundation.org,إطلاق مبادرات,info@ifh.org.jo,held,contacted,King Hussein Foundation
+مؤسسة نور الحسين,ngo,https://nooralhusseinfoundation.org,تعاون مع الأمانة,,,new,مؤسسة نور الحسين
+مؤسسة الحسين للسرطان,ngo,https://www.khcf.jo,إشراك موظفي الأمانة,info@khcf.jo,,new,مؤسسة الحسين للسرطان
+الجمعية الملكية للتوعية الصحية,ngo,https://rhas.org.jo,المدن الصحية,info@rhas.org.jo,,new,الجمعية الملكية للتوعية الصحية
 الجمعية الملكية لحماية الطبيعة,ngo,https://www.rscn.org.jo,ورشات ودورات بيئية,adminrscn@rscn.org.jo,,contacted,The Royal Society For The Conservation of Nature
-مؤسسة إرث الأردن,ngo,https://www.erthjo.org,وردت في منشورات الأمانة,info@erth-jo.com,medium,,
-مؤسسة النبلاء للتنمية المستدامة,ngo,,احتفالات ومبادرات بيئية,,,,
+مؤسسة إرث الأردن,ngo,https://www.erthjo.org,وردت في منشورات الأمانة,info@erth-jo.com,,new,مؤسسة إرث الأردن
+مؤسسة النبلاء للتنمية المستدامة,ngo,,احتفالات ومبادرات بيئية,,,new,مؤسسة النبلاء للتنمية المستدامة
 مؤسسة رواد المستقبل (Future Pioneers),ngo,,مشروع فرز النفايات,info@future-pioneers.org,high,,
-مؤسسة غياث ونادية سختيان,ngo,,وردت في منشورات الأمانة,ghiathcharity@gmail.com,high,,
-مؤسسة لوياك الأردن,ngo,https://loyac.org,جداريات,contact@loyac.org,high,,
-مؤسسة التلال السبعة (7Hills Skatepark),ngo,https://www.7hillsskatepark.com,حديقة التزلج,info@7hillspark.com,high,,
-مؤسسة الأميرة عالية,ngo,https://www.paf.org.jo,وردت في منشورات الأمانة,,,,
-متحف الأطفال الأردن,org,https://www.childrensmuseum.jo,ورد في منشورات الأمانة,info@cmj.jo,high,,
-معهد العناية بصحة الأسرة,ngo,https://ifh-jo.org,فعاليات صحية,info@ifh.org.jo,high,,
-معهد الإعلام الأردني,org,https://www.jmi.edu.jo,مبادرة الدراية الإعلامية,info@jmi.edu.jo,high,,
-مركز الحياة - راصد,ngo,https://www.hayatcenter.org,مشروع ممول,rased.media@hayatcenter.org,high,new,مركز الحياة
-مركز وسطاء التغيير للتنمية المستدامة,ngo,,وردت في منشورات الأمانة,,,,
-مركز الشرق الأوسط لتمكين المبادرات,ngo,,ورد في منشورات الأمانة,we.center08@gmail.com,medium,,
-جمعية بيئتي للتنمية المستدامة,ngo,,حملة بيئية,,,,
-جمعية سكان حي جبل عمان (JARA),ngo,,سوق جارا,,,,
-جمعية صناع الحرف التقليدية,ngo,,سوق ومنتجات حرفية,handi_traft227@yahoo.com,medium,,
-جمعية يعرب التنموية الخيرية,ngo,,وردت في منشورات الأمانة,info@yarob-huras.org,medium,new,جمعية يعرب التنموية الخيرية
+مؤسسة غياث ونادية سختيان,ngo,,وردت في منشورات الأمانة,ghiathcharity@gmail.com,,new,مؤسسة غياث ونادية سختيان
+مؤسسة لوياك الأردن,ngo,https://loyac.org,جداريات,contact@loyac.org,held,new,مؤسسة لوياك الأردن
+مؤسسة التلال السبعة (7Hills Skatepark),ngo,https://www.7hillsskatepark.com,حديقة التزلج,info@7hillspark.com,,new,مؤسسة التلال السبعة (7Hills Skatepark)
+مؤسسة الأميرة عالية,ngo,https://www.paf.org.jo,وردت في منشورات الأمانة,,,new,مؤسسة الأميرة عالية
+متحف الأطفال الأردن,org,https://www.childrensmuseum.jo,ورد في منشورات الأمانة,info@cmj.jo,,new,متحف الأطفال الأردن
+معهد العناية بصحة الأسرة,ngo,https://ifh-jo.org,فعاليات صحية,info@ifh.org.jo,held,new,معهد العناية بصحة الأسرة
+معهد الإعلام الأردني,org,https://www.jmi.edu.jo,مبادرة الدراية الإعلامية,info@jmi.edu.jo,,new,معهد الإعلام الأردني
+مركز الحياة - راصد,ngo,https://www.hayatcenter.org,مشروع ممول,rased.media@hayatcenter.org,,new,مركز الحياة
+مركز وسطاء التغيير للتنمية المستدامة,ngo,,وردت في منشورات الأمانة,,,new,مركز وسطاء التغيير للتنمية المستدامة
+مركز الشرق الأوسط لتمكين المبادرات,ngo,,ورد في منشورات الأمانة,we.center08@gmail.com,,new,مركز الشرق الأوسط لتمكين المبادرات
+جمعية بيئتي للتنمية المستدامة,ngo,,حملة بيئية,,,new,جمعية بيئتي للتنمية المستدامة
+جمعية سكان حي جبل عمان (JARA),ngo,,سوق جارا,,,new,جمعية سكان حي جبل عمان (JARA)
+جمعية صناع الحرف التقليدية,ngo,,سوق ومنتجات حرفية,handi_traft227@yahoo.com,,new,جمعية صناع الحرف التقليدية
+جمعية يعرب التنموية الخيرية,ngo,,وردت في منشورات الأمانة,info@yarob-huras.org,,new,جمعية يعرب التنموية الخيرية
 Business Development Center BDC Jordan,ngo,https://www.bdc.org.jo,برنامج تدريب وتشغيل,info@bdc.org.jo,,contacted,Business Development Center (7th circle)
-Run Jordan,org,https://www.runjordan.com,ماراثونات,info@runjordan.com,high,,
-المجلس الثقافي EUNIC Jordan / Institut français de Jordanie,org,https://www.ifjordan.com,أسبوع القصص المصورة الأوروبي,info@ifjordan.com,high,,
-Embassy of the Netherlands Jordan,org,https://www.netherlandsandyou.nl,إدارة المياه الذكية,amm-info@minbuza.nl,high,,
+Run Jordan,org,https://www.runjordan.com,ماراثونات,info@runjordan.com,,new,Run Jordan
+المجلس الثقافي EUNIC Jordan / Institut français de Jordanie,org,https://www.ifjordan.com,أسبوع القصص المصورة الأوروبي,info@ifjordan.com,held,new,المجلس الثقافي EUNIC Jordan / Institut français de Jordanie
+Embassy of the Netherlands Jordan,org,https://www.netherlandsandyou.nl,إدارة المياه الذكية,amm-info@minbuza.nl,,new,Embassy of the Netherlands Jordan
 Royal Scientific Society (الجمعية العلمية الملكية),org,https://www.rss.jo,مشاريع بيئية,rssinfo@rss.jo,,contacted,Royal Scientific Society
-Jordan Environment - Amman Vision Treatment and Recycling (رؤية عمان للمعالجة وإعادة التدوير),brand,,معالجة النفايات,operations@avtr.jo,high,new,Green Environment Co.
-EFS Jordan (إي إف إس),brand,https://www.efsme.com,لقاء الجوار والشراكة البيئية,efs.jordan@efsme.com,high,,
-رؤية عمان للاستثمار والتطوير AVID,brand,https://www.avid.jo,مشاريع استثمارية للأمانة,info@ammanvision.jo,high,,
-شركة رؤية عمان للنقل,brand,,باص عمان,,,,
+Jordan Environment - Amman Vision Treatment and Recycling (رؤية عمان للمعالجة وإعادة التدوير),brand,,معالجة النفايات,jes@jes-jo.org,,,
+EFS Jordan (إي إف إس),brand,https://www.efsme.com,لقاء الجوار والشراكة البيئية,efs.jordan@efsme.com,,new,EFS Jordan (إي إف إس)
+رؤية عمان للاستثمار والتطوير AVID,brand,https://www.avid.jo,مشاريع استثمارية للأمانة,info@ammanvision.jo,,new,رؤية عمان للاستثمار والتطوير AVID
+شركة رؤية عمان للنقل,brand,,باص عمان,info@ammanvision.jo,high,new,شركة رؤية عمان للنقل
 شركة بوابة الأردن (أبراج السادس),brand,,إطلاق الحملة التسويقية للأبراج,info@jordangate.jo,high,,
-Sumou Holding (شركة سمو),brand,https://www.sumou.com.sa,مشروع أبراج مع الأمانة,info@sumou.com.sa,high,,
-CDM Smith,brand,https://www.cdmsmith.com,استشارات ممولة بمنحة,cdmsmith-me@cdmsmith.com,high,,
-Techkore,brand,,اتفاقية تقنية مع الأمانة,info@techkore.io,high,,
-OniGroup Global,brand,,ورد في منشورات الأمانة,info.emea@onigroupglobal.com,medium,,
-Q Perspective,brand,,ورد في منشورات الأمانة,,,,
+Sumou Holding (شركة سمو),brand,https://www.sumou.com.sa,مشروع أبراج مع الأمانة,info@sumou.com.sa,,new,Sumou Holding (شركة سمو)
+CDM Smith,brand,https://www.cdmsmith.com,استشارات ممولة بمنحة,cdmsmith-me@cdmsmith.com,,new,CDM Smith
+Techkore,brand,,اتفاقية تقنية مع الأمانة,info@techkore.io,,new,Techkore
+OniGroup Global,brand,,ورد في منشورات الأمانة,info.emea@onigroupglobal.com,,new,OniGroup Global
+Q Perspective,brand,,ورد في منشورات الأمانة,,,new,Q Perspective
 Engicon,brand,https://www.engicon.com,استشارات هندسية,info@engicon.com,,contacted,Engicon – Amman Head Office
-Minerva Engineering Consultants Jordan,brand,,دراسات هندسية,info@minervaesc.com,high,,
-Bitar Consultants (بيطار مهندسون مستشارون),brand,https://www.bitarconsultants.com,فوز بمشروع,info@bitarconsultants.com,high,,
-دار الهندسة,brand,https://www.dar.com,تعاون مع الأمانة,amman@dar.com,high,,
-AECOM Jordan,brand,https://aecom.com,برنامج حضري,businessinquiry.emia@aecom.com,medium,,
-KPMG Jordan,brand,https://kpmg.com/jo,تقييم تجربة,jo-fmmarketing@kpmg.com,high,,
-KBW Jordan (كاي بي دبليو),brand,,تعاون مع الأمانة,,,,
-BSI Middle East,brand,https://www.bsigroup.com,شهادة المدن الذكية,,,,
-Autodesk Middle East,brand,https://www.autodesk.com,فعالية تقنية,,,,
-ICDL Jordan,brand,,تدريب,,,,
-Replit,brand,https://replit.com,تقنيات الذكاء الاصطناعي,contact@replit.com,medium,,
-AgiBot,brand,https://www.agibot.com,روبوتات,pr@agibot.com,high,,
-Microsoft Jordan,brand,https://www.microsoft.com/ar-jo,تدريب,,,,
+Minerva Engineering Consultants Jordan,brand,,دراسات هندسية,info@minervaesc.com,,new,Minerva Engineering Consultants Jordan
+Bitar Consultants (بيطار مهندسون مستشارون),brand,https://www.bitarconsultants.com,فوز بمشروع,info@bitarconsultants.com,,new,Bitar Consultants (بيطار مهندسون مستشارون)
+دار الهندسة,brand,https://www.dar.com,تعاون مع الأمانة,amman@dar.com,,new,دار الهندسة
+AECOM Jordan,brand,https://aecom.com,برنامج حضري,businessinquiry.emia@aecom.com,,new,AECOM Jordan
+KPMG Jordan,brand,https://kpmg.com/jo,تقييم تجربة,jo-fmmarketing@kpmg.com,,new,KPMG Jordan
+KBW Jordan (كاي بي دبليو),brand,,تعاون مع الأمانة,,,new,KBW Jordan (كاي بي دبليو)
+BSI Middle East,brand,https://www.bsigroup.com,شهادة المدن الذكية,,,new,BSI Middle East
+Autodesk Middle East,brand,https://www.autodesk.com,فعالية تقنية,,,new,Autodesk Middle East
+ICDL Jordan,brand,,تدريب,,,new,ICDL Jordan
+Replit,brand,https://replit.com,تقنيات الذكاء الاصطناعي,contact@replit.com,,new,Replit
+AgiBot,brand,https://www.agibot.com,روبوتات,pr@agibot.com,,new,AgiBot
+Microsoft Jordan,brand,https://www.microsoft.com/ar-jo,تدريب,,,new,Microsoft Jordan
 BYD Jordan,brand,,مركبات كهربائية,mstcinfo@mstc.com.jo,high,,
-Renault - التوفيق للسيارات,brand,,مركبات,,,,
-تمكو لصيانة المركبات (TAMCO),brand,,مركز صيانة,info@tmcogroup.com,high,,
-ABB Jordan,brand,https://global.abb,ورد ضمن النقل,,,,
+Renault - التوفيق للسيارات,brand,,مركبات,,,new,Renault - التوفيق للسيارات
+تمكو لصيانة المركبات (TAMCO),brand,,مركز صيانة,info@tmcogroup.com,,new,تمكو لصيانة المركبات (TAMCO)
+ABB Jordan,brand,https://global.abb,ورد ضمن النقل,,,new,ABB Jordan
 JETT (جت),brand,https://www.jett.com.jo,منتدى النقل الكهربائي,info@jett.com.jo,,new,Jordan Express Tourist Transportation (JETT) Ticket Office
-Careem Jordan,brand,https://www.careem.com,ورد في منشورات الأمانة,,,,
-شركة الكهرباء الأردنية (JEPCO),brand,https://www.jepco.com.jo,تنسيق وخدمات,,,,
-مياهنا (Miyahuna),brand,https://www.miyahuna.com.jo,مشاريع مياه,info@miyahuna.com.jo,high,,
-شركة مناجم الفوسفات الأردنية,brand,https://www.jpmc.com.jo,شراكة,info@jpmc.com.jo,high,,
-شركة البوتاس العربية,brand,https://www.arabpotash.com,شراكة,,,,
-برومين الأردن,brand,https://www.jordanbromine.com,ماراثون,info@jordanbromine.com,high,,
-شركة الغاز الحيوي الأردنية,brand,,طاقة من المكب,info@jordanbiogas.com,high,,
+Careem Jordan,brand,https://www.careem.com,ورد في منشورات الأمانة,,,new,Careem Jordan
+شركة الكهرباء الأردنية (JEPCO),brand,https://www.jepco.com.jo,تنسيق وخدمات,,,new,شركة الكهرباء الأردنية (JEPCO)
+مياهنا (Miyahuna),brand,https://www.miyahuna.com.jo,مشاريع مياه,info@miyahuna.com.jo,,new,مياهنا (Miyahuna)
+شركة مناجم الفوسفات الأردنية,brand,https://www.jpmc.com.jo,شراكة,info@jpmc.com.jo,,new,شركة مناجم الفوسفات الأردنية
+شركة البوتاس العربية,brand,https://www.arabpotash.com,شراكة,,,new,شركة البوتاس العربية
+برومين الأردن,brand,https://www.jordanbromine.com,ماراثون,info@jordanbromine.com,,new,برومين الأردن
+شركة الغاز الحيوي الأردنية,brand,,طاقة من المكب,info@jordanbiogas.com,,new,شركة الغاز الحيوي الأردنية
 مجموعة المناصير,brand,https://www.mansourgroup.com,تعاون مع الأمانة,feedback@manaseergroup.com,,new,مجموعة المناصير
-مجموعة خالد بن الوليد للاستثمار,brand,,استثمار,,,,
-Edgo Group,brand,https://www.edgogroup.com,ورد في منشورات الأمانة,amman@edgo.com,high,,
-دار الدواء,brand,https://www.dadgroup.com,ورد ضمن المسؤولية المجتمعية,communications@dadgroup.com,high,,
-شركة دواكم (Dawakom),brand,,مبادرة,,,,
-فاين الأردن (Fine Hygienic Holding),brand,https://www.finehh.com,ورد في منشورات الأمانة,info@finehh.com,high,,
-كولجيت الأردن,brand,,ورد في منشورات الأمانة,,,,
-MedLabs Laboratories,brand,https://www.medlabsgroup.com,رعاية مهرجان,info@medlabsgroup.com,high,,
-Pepsi Jordan,brand,,مدارس ومبادرات,support@pepsijordan.com,high,,
-Dream Way Tours,brand,,ورد في منشورات الأمانة,Info@dreamway-dmc.com,high,,
-Pikasso Jordan,brand,https://pikasso.com,إعلان وشراكة,info@pikasso.com,high,,
+مجموعة خالد بن الوليد للاستثمار,brand,,استثمار,,,new,مجموعة خالد بن الوليد للاستثمار
+Edgo Group,brand,https://www.edgogroup.com,ورد في منشورات الأمانة,amman@edgo.com,,new,Edgo Group
+دار الدواء,brand,https://www.dadgroup.com,ورد ضمن المسؤولية المجتمعية,communications@dadgroup.com,,new,دار الدواء
+شركة دواكم (Dawakom),brand,,مبادرة,,,new,شركة دواكم (Dawakom)
+فاين الأردن (Fine Hygienic Holding),brand,https://www.finehh.com,ورد في منشورات الأمانة,info@finehh.com,,new,فاين الأردن (Fine Hygienic Holding)
+كولجيت الأردن,brand,,ورد في منشورات الأمانة,,,new,كولجيت الأردن
+MedLabs Laboratories,brand,https://www.medlabsgroup.com,رعاية مهرجان,info@medlabsgroup.com,,new,MedLabs Laboratories
+Pepsi Jordan,brand,,مدارس ومبادرات,support@pepsijordan.com,held,new,Pepsi Jordan
+Dream Way Tours,brand,,ورد في منشورات الأمانة,Info@dreamway-dmc.com,,new,Dream Way Tours
+Pikasso Jordan,brand,https://pikasso.com,إعلان وشراكة,info@pikasso.com,,new,Pikasso Jordan
 Fairmont Amman,brand,https://www.fairmont.com/amman,ورد في منشورات الأمانة,fairmont.amman@fairmont.com,,contacted,فندق فيرمونت عمّان
-Grand Hyatt Amman,brand,https://www.hyatt.com,ورد في منشورات الأمانة,amman.grand@hyatt.com,high,,
-W Amman,brand,https://www.marriott.com,مشروع البرج,info@engicon.com,,contacted,Engicon – Amman Head Office
+Grand Hyatt Amman,brand,https://www.hyatt.com,ورد في منشورات الأمانة,amman.grand@hyatt.com,,new,Grand Hyatt Amman
+W Amman,brand,https://www.marriott.com,ورد في منشورات الأمانة,info@engicon.com,,contacted,Engicon – Amman Head Office
 البنك العربي (Arab Bank) المسؤولية الاجتماعية,brand,https://www.arabbank.jo,افتتاح ومبادرات,info@arabbank.com.jo,,new,البنك العربي
 بنك الاتحاد,brand,https://www.bankaletihad.com,حديقة ومبادرات,info@bankaletihad.com,,contacted,بنك الاتحاد
-بنك الأردن,brand,https://www.bankofjordan.com,اتفاقية دعم,boj@bankofjordan.com.jo,high,,
-بنك القاهرة عمان,brand,https://www.cab.jo,تعاون,info@cab.jo,high,,
-البنك الإسلامي العربي الدولي,brand,https://www.iiabank.com.jo,تعاون,info@iiabank.com.jo,high,,
-البنك الوطني لتمويل المشاريع الصغيرة,brand,https://www.nmb.com.jo,برنامج تدريب,info@nmb.com.jo,high,,
-Tamweelcom (تمويلكم),brand,https://www.tamweelcom.org,ورد في منشورات الأمانة,info@tamweelcom.org,high,,
+بنك الأردن,brand,https://www.bankofjordan.com,اتفاقية دعم,boj@bankofjordan.com.jo,,new,بنك الأردن
+بنك القاهرة عمان,brand,https://www.cab.jo,تعاون,info@cab.jo,,new,بنك القاهرة عمان
+البنك الإسلامي العربي الدولي,brand,https://www.iiabank.com.jo,تعاون,info@iiabank.com.jo,,new,البنك الإسلامي العربي الدولي
+البنك الوطني لتمويل المشاريع الصغيرة,brand,https://www.nmb.com.jo,برنامج تدريب,info@nmb.com.jo,,new,البنك الوطني لتمويل المشاريع الصغيرة
+Tamweelcom (تمويلكم),brand,https://www.tamweelcom.org,ورد في منشورات الأمانة,info@tamweelcom.org,,new,Tamweelcom (تمويلكم)
 صندوق المرأة (Microfund for Women),ngo,https://www.microfund.org.jo,ورد في منشورات الأمانة,info@microfund.org.jo,,replied,صندوق المرأة
-الاتحاد الأردني لشركات التأمين,org,https://www.joif.org,توقيع تعاون,info@jif.jo,high,,
+الاتحاد الأردني لشركات التأمين,org,https://www.joif.org,توقيع تعاون,info@jif.jo,,new,الاتحاد الأردني لشركات التأمين
 صندوق الملك عبدالله الثاني للتنمية,org,https://www.kafd.jo,تعاون,info@kafd.jo,,contacted,King Abdullah II Fund For Development KAFD
-غرفة تجارة عمان,org,https://www.ammanchamber.org.jo,ورد في منشورات الأمانة,info@ammanchamber.org.jo,high,,
+غرفة تجارة عمان,org,https://www.ammanchamber.org.jo,ورد في منشورات الأمانة,info@ammanchamber.org.jo,,new,غرفة تجارة عمان
 الجامعة التطبيقية الخاصة,org,https://www.asu.edu.jo,مذكرة تفاهم,info@asu.edu.jo,,new,Applied Science Private University
-جامعة الشرق الأوسط,org,https://www.meu.edu.jo,تعاون,admregdept@meu.edu.jo,high,new,Middle East University- Jordan
-Luminus Technical University College,org,https://ltuc.com,تعاون,info@ltuc.edu.jo,high,,
-أكاديمية الملكة رانيا لتدريب المعلمين,org,https://www.qrta.edu.jo,تدريب,info@qrta.edu.jo,high,,
-الهيئة الملكية الأردنية للأفلام,org,https://film.jo,ورد في منشورات الأمانة,info@film.jo,high,,
+جامعة الشرق الأوسط,org,https://www.meu.edu.jo,تعاون,admregdept@meu.edu.jo,held,new,Middle East University- Jordan
+Luminus Technical University College,org,https://ltuc.com,تعاون,info@ltuc.edu.jo,,new,Luminus Technical University College
+أكاديمية الملكة رانيا لتدريب المعلمين,org,https://www.qrta.edu.jo,تدريب,info@qrta.edu.jo,held,new,أكاديمية الملكة رانيا لتدريب المعلمين
+الهيئة الملكية الأردنية للأفلام,org,https://film.jo,ورد في منشورات الأمانة,info@film.jo,,new,الهيئة الملكية الأردنية للأفلام
 Radio Hala / هلا أخبار,org,,تغطية وإعلام,info@hala.jo,high,,
 المسرح الحر (مهرجان ليالي المسرح الحر الدولي),ngo,,مهرجان مسرحي,liberaltheater@live.com,high,,
+Orange Jordan (أورانج الأردن),brand,https://www.orange.jo,ورد في منشورات الأمانة,info.ojo@orange.com,high,new,Orange Coding Academy
+شركة الأسواق الحرة الأردنية,brand,https://www.jdfs.com.jo,ورد في منشورات الأمانة,info@jdfshops.com,high,,
+البريد الأردني,brand,https://www.jordanpost.com.jo,ورد في منشورات الأمانة,jordanpost@jpc.com.jo,high,,
+Philadelphia Pharmaceuticals (فلادلفيا للأدوية),brand,,ورد في منشورات الأمانة,info@philapharma.com,high,,
+أبو غلوس للسيراميك والبورسلان,brand,,ورد في منشورات الأمانة,info@abughallousbros.com,high,,
+E&E Pharma Jordan,brand,,ورد في منشورات الأمانة,info@eandepharmaceuticals.com,high,,
+Marouf Coffee Jordan (معروف للقهوة),brand,,ورد في منشورات الأمانة,info@maroufcoffee.com,high,,
+Volkswagen Jordan,brand,,ورد في منشورات الأمانة,contact.vw@vwgme.com,high,,
+شركة ضفاف للتمور,brand,,ورد في منشورات الأمانة,Fabdwaly@yahoo.com,high,,
+German Energy Agency dena,org,https://www.dena.de,وكالة الطاقة الألمانية، نقاش مع الأمانة,info@dena.de,high,,
+ الأمانة,info@maroufcoffee.com,high,,,,,
+Volkswagen Jordan,brand,,ورد في منشورات الأمانة,contact.vw@vwgme.com,high,,
+شركة ضفاف للتمور,brand,,ورد في منشورات الأمانة,Fabdwaly@yahoo.com,high,,
+German Energy Agency dena,org,https://www.dena.de,وكالة الطاقة الألمانية، نقاش مع الأمانة,info@dena.de,high,,
