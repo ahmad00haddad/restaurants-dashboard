@@ -712,6 +712,13 @@ BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.lovable.app,behance.net/ahma
                  "behance.net/gallery/226584981/qrta,behance.net/gallery/226584981,"
                  "behance.net/gallery/206048153/rajaa-usaid,behance.net/gallery/206048153,"
                  "behance.net/gallery/225987725/_,behance.net/gallery/225987725,"
+                 "behance.net/gallery/248817069/-qrta,behance.net/gallery/248817069,"
+                 "behance.net/gallery/256896647/-men-can,behance.net/gallery/256896647,"
+                 "behance.net/gallery/173895049/_,behance.net/gallery/173895049,"
+                 "behance.net/gallery/179156911/_,behance.net/gallery/179156911,"
+                 "behance.net/gallery/249073285/_,behance.net/gallery/249073285,"
+                 "behance.net/gallery/256801237/erasmus-event,behance.net/gallery/256801237,"
+                 "behance.net/gallery/256292055/minecraft-education-documentary,behance.net/gallery/256292055,"
                  "behance.net/gallery/131010035/-ezwitti,behance.net/gallery/131010035")
 
 

@@ -900,12 +900,17 @@ NGO_IDEAS = {
         "company": "We could film a short documentary following your team as it delivers one of your projects, showing the people behind the service.",
     },
 }
-NGO_WORKS = {  # one strong example per topic, chosen in code
-    "women": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "children": "https://www.behance.net/gallery/226584981/QRTA",
-    "disability": "https://www.behance.net/gallery/226584981/QRTA", "health": "https://www.behance.net/gallery/226584981/QRTA",
-    "youth": "https://www.behance.net/gallery/226584981/QRTA", "education": "https://www.behance.net/gallery/226584981/QRTA",
-    "economic": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "relief": "https://www.behance.net/gallery/206048153/Rajaa-USAID",
+NGO_WORKS = {  # one strong example per topic, chosen in code (list and descriptions: docs/films-list.md)
+    "women": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "economic": "https://www.behance.net/gallery/206048153/Rajaa-USAID", "relief": "https://www.behance.net/gallery/206048153/Rajaa-USAID",
+    "children": "https://www.behance.net/gallery/226584981/QRTA", "disability": "https://www.behance.net/gallery/226584981/QRTA", "health": "https://www.behance.net/gallery/226584981/QRTA", "education": "https://www.behance.net/gallery/226584981/QRTA",
+    "youth": "https://www.behance.net/gallery/256801237/Erasmus-event", "environment": "https://www.behance.net/gallery/256292055/Minecraft-Education-Documentary",
+    "arts": "https://www.behance.net/gallery/173895049/_", "company": "https://www.behance.net/gallery/248490425/_",
 }
+NGO_STRONG_LINKS = [  # used only on a clear match in the name, category or summary; checked before the topic
+    (r"food (bank|security|aid|assistance)|soup kitchen|بنك الطعام|الأمن الغذائي|إطعام|تكية", "https://www.behance.net/gallery/131010035/-Ezwitti"),
+    (r"engaging men|masculinit|gender roles|care work|مشاركة الرجال|الأدوار الجندرية|أعمال الرعاية", "https://www.behance.net/gallery/256896647/-Men-Can"),
+    (r"(irbid|إربد|اربد).*(touris|heritage|municipal|سياح|تراث|بلدية)|(touris|heritage|municipal|سياح|تراث|بلدية).*(irbid|إربد|اربد)", "https://www.behance.net/gallery/179156911/_"),
+]
 NGO_DEFAULT_WORK = "https://www.behance.net/gallery/226584981/QRTA"
 NGO_LEAD = {
     "ar": ["هذا مثال على فيلم صوّرته في مجال قريب من عملكم:", "ومن أعمالي في مجال قريب من عملكم:", "مثال على ما صوّرته في هذا المجال:"],
@@ -1098,7 +1103,12 @@ OTHER_SCRIPT = re.compile("[぀-ヿ㐀-鿿가-힯Ѐ-ӿ]")
 
 
 def work_for(L):
-    return NGO_WORKS.get(ngo_topic(L), NGO_DEFAULT_WORK)
+    text = f"{L.get('name') or ''} {L.get('category') or ''} {(L.get('profile') or {}).get('summary') or ''}".lower()
+    for rx, url in NGO_STRONG_LINKS:
+        if re.search(rx, text):
+            return url
+    fallback = "https://www.behance.net/gallery/249073285/_" if re.search(r"irbid|إربد|اربد", text) else NGO_DEFAULT_WORK
+    return NGO_WORKS.get(ngo_topic(L), fallback)
 
 
 def check_human(body, subject, L, lang, src, facts):
@@ -1182,18 +1192,22 @@ NGO_PLAIN = {
 }
 
 
+def ngo_letter(L, team, lang, h, opening):
+    """greeting, opening (fact, who I am, idea), one film from their field, the portfolio, meeting + way out, signature."""
+    name, site = short_name(L["name"]), SITES["personal"]
+    greeting = f"السادة في {name} المحترمين،" if lang == "ar" else f"Dear {name} team,"
+    sig = (["أحمد حدّاد", "مخرج ومدير تصوير، FAII HOUSE", f"بعض أعمالي ومن عملت معهم: {site}"] if lang == "ar" else
+           ["Ahmad Haddad", f"{team.get('senderRole') or 'Director & Cinematographer'}, {team.get('company') or 'FAII HOUSE'}", f"Selected work: {site}"])
+    lead = chr(10).join([NGO_LEAD[lang][h % 3], work_for(L)])
+    return (chr(10) * 2).join([greeting, *opening, lead, NGO_PLAIN[lang][1], chr(10).join(sig)])
+
+
 def ngo_plain(L, team, lang, h):
-    """First email when no specific, verified fact about the organisation was found: who I am, one film from their field, a plain idea.\n    Fixed template, no model, nothing claimed about them."""
-    idea, close = NGO_PLAIN[lang]
+    """First email when no specific, verified fact about the organisation was found: who I am, one film from their field, a plain idea.
+    Fixed template, no model, nothing claimed about them."""
     name = short_name(L["name"])
-    site = SITES["personal"]
-    if lang == "ar":
-        parts = [f"السادة في {name} المحترمين،", intro_for(L, lang), idea, NGO_LEAD[lang][h % 3] + "\n" + work_for(L), close,
-                 f"أحمد حدّاد\nمخرج ومدير تصوير، FAII HOUSE\nبعض أعمالي ومن عملت معهم: {site}"]
-        return f"فيلم قصير عن عمل {name}", "\n\n".join(parts)
-    parts = [f"Dear {name} team,", intro_for(L, lang), idea, NGO_LEAD[lang][h % 3] + "\n" + work_for(L), close,
-             f"Ahmad Haddad\n{team.get('senderRole') or 'Director & Cinematographer'}, {team.get('company') or 'FAII HOUSE'}\nSelected work: {site}"]
-    return f"A short film about {name}'s work", "\n\n".join(parts)
+    subject = f"فيلم قصير عن عمل {name}" if lang == "ar" else f"A short film about {name}'s work"
+    return subject, ngo_letter(L, team, lang, h, [INTROS["ngo"][lang][2], NGO_PLAIN[lang][0]])
 
 
 def ngo_first(L, team, model=None):
@@ -1207,16 +1221,10 @@ def ngo_first(L, team, model=None):
     hook, idea = ngo_hook(L, lang, model)
     if not hook:  # nothing verified to open with: show one film from their field instead of an invented hook
         return ngo_plain(L, team, lang, h)
-    made = human_first(L, team, lang, hook, idea, model)
-    if made:
-        subject, text = made
-        site = SITES["personal"]
-        sig = (["أحمد حدّاد", "مخرج ومدير تصوير، FAII HOUSE", f"بعض أعمالي ومن عملت معهم: {site}"] if lang == "ar" else
-               ["Ahmad Haddad", f"{team.get('senderRole') or 'Director & Cinematographer'}, {team.get('company') or 'FAII HOUSE'}", f"Selected work: {site}"])
-        return subject, text.replace("[[WORK]]", NGO_LEAD[lang][h % 3] + "\n" + work_for(L)) + "\n\n" + "\n".join(sig)
-    body = hook + "\n\n" + intro_for(L, lang) + "\n\n" + idea + "\n\n" + NGO_REST[lang][h % 3]
+    # Ahmad's own shape, always the same (2026-12-07): a model rewriting the whole email drifted away from it. The model gives
+    # only the verified fact and the idea; everything else is fixed text.
     subject = f"عن عمل {short_name(L['name'])}" if lang == "ar" else f"On the work of {short_name(L['name'])}"
-    return subject, finish(body, L, team, lang, "first")
+    return subject, ngo_letter(L, team, lang, h, [hook, INTROS["ngo"][lang][2], idea])
 
 
 def roastery_first(L, team):
@@ -1524,7 +1532,7 @@ def write(L, team, history, channel, mode, hint, model):
             return ("الكلفة وموعد اللقاء" if price else "موعد اللقاء"), (body if channel == "email" else dm_version(body))
     import lookalike
     seg = lookalike.segment(L)
-    if mode == "first" and seg:  # found as a lookalike of a past client: show that same film
+    if mode == "first" and seg and seg is not lookalike.SEGMENTS["heritage"]:  # museums etc. get the organisation letter; found as a lookalike of a past client: show that same film
         subject, text = lookalike_first(L, team, seg)
         return subject, (text if channel == "email" else dm_version(text))
     if mode == "first" and sector(L) in ("roastery", "pharmacy", "education", "ngo"):
