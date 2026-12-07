@@ -1,134 +1,241 @@
 # جهات دولية، الجولة 1 (2026-12-07): مسودات فقط، لم يُرسل شيء
 
-10 مسودات (المطلوب كان 20). العناوين مرّت على `emailcheck.py` (صيغة وMX، لا يضمن وصول الصندوق). أُضيفت 9 للداشبورد معلّقة (المعهد الفرنسي له رسائل سابقة هناك).
+10 مسودات (المطلوب كان 20). العناوين مرّت على `emailcheck.py` (صيغة وMX، لا يضمن وصول الصندوق). أُضيفت 10 للداشبورد معلّقة، بأسلوب الرسائل المرسلة سابقاً.
 
 راجع كل رسالة قبل الإرسال. أرسلها من بريد أحمد (Brave).
-
-## التوقيع (يُضاف أسفل كل رسالة)
-
-Ahmad Haddad
-https://ahmadhaddad.lovable.app
 
 ## 1. C40 Cities (الأقوى)
 - إلى: rkamau@c40.org، نسخة: rmain@c40.org
 - المصدر: بيان UN-Habitat/C40، تشرين الثاني 2025 (إعلاميون عالميون، قد يحوّلونها)
 - Subject: Filming in Amman, after the Minecraft design challenge
 
-Hello,
+Dear C40 Cities team,
 
-I read that students in Amman used Minecraft to reimagine the Southern Gate neighbourhood with C40's climate labs.
+Students in Amman used Minecraft to reimagine the Southern Gate neighbourhood with C40's climate labs.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. I recently made a documentary around Minecraft Education, so the story caught my eye: https://www.behance.net/gallery/256292055/Minecraft-Education-Documentary
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If you ever need a small local crew to film what such work changes for people in Amman, I would be glad to talk. If this belongs with a colleague, I would be grateful if you passed it on.
+We could film a short documentary following one of those students, from the model they built in the game to the street it was drawn for.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/256292055/Minecraft-Education-Documentary
+
+The rest of my work is at the link below, to look through at your own pace.
+
+Happy to explain the idea further whenever suits you. And if it doesn't fit your plans, no worries at all; all the best with your work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 2. Turquoise Mountain Jordan
 - إلى: contact.jo@turquoisemountain.org (صفحة التواصل الرسمية)
 - Subject: A short film about the artisans on Rainbow Street
 
-Hello,
+Dear Turquoise Mountain Jordan team,
 
-I read about your work with master artisans from the Levant, training the next generation on Rainbow Street.
+Turquoise Mountain works with master artisans from across the Levant and trains the next generation on Rainbow Street.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. One film I can imagine follows a single apprentice learning a craft: the hands first, then what the craft changes in their life. A film I made in a heritage museum in Irbid: https://www.behance.net/gallery/133944345/_
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If it is of interest, I am happy to meet online or in Amman.
+We could film a short documentary following one apprentice as they learn a craft, and what that craft changes in their life.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/133944345/_
+
+You'll find the rest of my work at the link below, to look through at your own pace.
+
+A simple online meeting would be welcome, whenever suits you, to talk the idea through. And if the timing isn't right, no problem at all; I wish you well with the work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 3. ACOR (American Center of Research)
 - إلى: acor@acorjordan.org
 - Subject: Filming excavation and restoration work
 
-Hello,
+Dear ACOR team,
 
-I read that ACOR runs archaeological excavation and restoration projects in Jordan.
+ACOR runs archaeological excavation and restoration projects across Jordan.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. The part I would like to film is the slow work of the people on site, so that someone outside the field understands why it matters. A film I made in a heritage museum in Irbid: https://www.behance.net/gallery/133944345/_
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If a project of yours could use this, I would be glad to hear from you.
+We could film a short documentary following the people on one restoration project, so that someone outside the field sees why their slow work matters.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/133944345/_
+
+The rest of my work is at the link below, to look through at your own pace.
+
+Happy to explain the idea further whenever suits you. And if it doesn't fit your plans, no worries at all; all the best with your work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 4. CBRL (British Institute in Amman)
 - إلى: jordaninfo@cbrl.ac.uk
 - Subject: Short films for research from the Levant
 
-Hello,
+Dear CBRL team,
 
-I noticed you hosted a lecture on what Jordan's Bedouin can teach the world about social media.
+CBRL hosted a lecture on what Jordan's Bedouin can teach the world about social media.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. A subject like that could travel further as a short film: one Bedouin family, their phone, and how news reaches them, told in their own words. A film I made in a heritage museum in Irbid: https://www.behance.net/gallery/133944345/_
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If any of your projects needs filming, I would be glad to talk. Please forward this to whoever looks after outreach.
+We could film a short documentary following one Bedouin family and how news reaches them through their phones, told in their own words.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/133944345/_
+
+You'll find the rest of my work at the link below, to look through at your own pace.
+
+A simple online meeting would be welcome, whenever suits you, to talk the idea through. And if the timing isn't right, no problem at all; I wish you well with the work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 5. Heinrich Böll Stiftung, Palestine & Jordan
 - إلى: info@ps.boell.org
 - Subject: Filming the reality of migrant workers in Jordan
 
-Hello,
+Dear Heinrich Böll Stiftung team,
 
-I came across your publication on the reality of migrant workers in Jordan.
+The foundation has published work on the reality of migrant workers in Jordan.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. A report like that could be followed by a short film where one person tells their own day, with their consent and their say over what is shown. A film I made about one woman's story: https://www.behance.net/gallery/206048153/Rajaa-USAID
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If this suits your programme, I would be glad to talk. Please forward it to the Jordan team.
+We could film a short documentary following one worker through an ordinary day, with their consent and their say over what is shown.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/206048153/Rajaa-USAID
+
+The rest of my work is at the link below, to look through at your own pace.
+
+Happy to explain the idea further whenever suits you. And if it doesn't fit your plans, no worries at all; all the best with your work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 6. GGGI Jordan
 - إلى: infojordan@gggi.org
 - المصدر: نشرة مشروع GGGI 2025 (من نتيجة بحث، غير مقروءة مباشرة)
 - Subject: Filming the people behind green jobs
 
-Hello,
+Dear GGGI Jordan team,
 
-I read that your team in Amman works on green job creation alongside climate finance and low-carbon transport.
+GGGI's team in Amman works on green job creation alongside climate finance and low-carbon transport.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. I would like to film one young person whose work changed through your green skills training. One of my films: https://www.behance.net/gallery/226584981/QRTA
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If it is of interest, I would be happy to meet online.
+We could film a short documentary following one young person whose work changed through green skills training.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/226584981/QRTA
+
+You'll find the rest of my work at the link below, to look through at your own pace.
+
+A simple online meeting would be welcome, whenever suits you, to talk the idea through. And if the timing isn't right, no problem at all; I wish you well with the work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 7. Habitat for Humanity Jordan
 - إلى: info@habitatjordan.org
 - Subject: One home, before and after
 
-Hello,
+Dear Habitat for Humanity Jordan team,
 
-I read about your shelter work in Jordan, including in East Amman.
+Habitat has been working on shelter in Jordan, including in East Amman.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. I would like to film one family and what changed once their home was repaired, only as far as they wish to show. A film I made about one woman's story: https://www.behance.net/gallery/206048153/Rajaa-USAID
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If it is of interest, I would be happy to meet online.
+We could film a short documentary following one family and what changed once their home was repaired, only as far as they wish to show.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/206048153/Rajaa-USAID
+
+The rest of my work is at the link below, to look through at your own pace.
+
+Happy to explain the idea further whenever suits you. And if it doesn't fit your plans, no worries at all; all the best with your work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 8. Terre des Hommes Italia
 - إلى: info@tdhitaly.org (المكتب الرئيسي، نطلب التحويل)
 - حساس: أطفال
 - Subject: Filming your work in the north of Jordan
 
-Hello,
+Dear Terre des Hommes Italia team,
 
-I read that you have worked in Jordan since 2003, including in Irbid, where I live.
+Terre des Hommes has been present in Jordan since 2003, including in Irbid.
 
-I am Ahmad Haddad, a director and cinematographer with 12 years of work across six countries. If your team in Jordan needs a film, I can make it around the adults and staff doing the work, with children's privacy protected first. One of my films: https://www.behance.net/gallery/226584981/QRTA
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-I would be grateful if you passed this to your Jordan office.
+We could film a short documentary following the staff behind your work in the north, with children's privacy protected first. Please pass this to your Jordan office.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/226584981/QRTA
+
+You'll find the rest of my work at the link below, to look through at your own pace.
+
+A simple online meeting would be welcome, whenever suits you, to talk the idea through. And if the timing isn't right, no problem at all; I wish you well with the work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 9. Search for Common Ground, Jordan
 - إلى: aabusitteh@sfcg.org (شخص في صفحة الأردن الرسمية)
 - Subject: Youth and local authorities, on film
 
-Hello,
+Dear Search for Common Ground Jordan team,
 
-I read about your work in Jordan on bridging societal divides, including between youth and local authorities.
+Your work in Jordan aims to bridge societal divides, including between young people and local authorities.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. I would like to film one young person and one local official who learned to work together. One of my films: https://www.behance.net/gallery/226584981/QRTA
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
 
-If it is of interest, I would be happy to meet online.
+We could film a short documentary following one young person and one local official as they learn to work together.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/226584981/QRTA
+
+The rest of my work is at the link below, to look through at your own pace.
+
+Happy to explain the idea further whenever suits you. And if it doesn't fit your plans, no worries at all; all the best with your work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## 10. Institut français de Jordanie
 - إلى: info@ifjordan.com
-- Subject: A cinematographer in Irbid
+- Subject: Darwish, in young voices
 
-Hello,
+Dear Institut français de Jordanie team,
 
-I saw your programme celebrating Mahmoud Darwish through poetry and the screen.
+The Institut français celebrated Mahmoud Darwish through poetry and film.
 
-I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. An idea that could follow your Darwish evenings: a short film where young readers in Irbid say one line of his and why it stayed with them. A recent event film of mine: https://www.behance.net/gallery/256801237/Erasmus-event
+I'm Ahmad Haddad, a director and cinematographer based in Jordan, and I make short films about the people behind programmes and initiatives.
+
+We could film a short piece following young readers in Irbid as they choose one line of his and say why it stayed with them.
+
+Here is one of my films close to your field:
+https://www.behance.net/gallery/256801237/Erasmus-event
+
+You'll find the rest of my work at the link below, to look through at your own pace.
+
+A simple online meeting would be welcome, whenever suits you, to talk the idea through. And if the timing isn't right, no problem at all; I wish you well with the work.
+
+Ahmad Haddad
+Director & Cinematographer, FAII HOUSE
+Selected work: https://ahmadhaddad.lovable.app
 
 ## تحتاج تحقق قبل أي مسودة
 | الجهة | العنوان | السبب |
