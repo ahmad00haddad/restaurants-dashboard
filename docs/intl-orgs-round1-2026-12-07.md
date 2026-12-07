@@ -1,6 +1,6 @@
 # جهات دولية، الجولة 1 (2026-12-07): مسودات فقط، لم يُرسل شيء
 
-10 مسودات (المطلوب كان 20). العناوين مرّت على `emailcheck.py` (صيغة وMX، لا يضمن وصول الصندوق). لم تُضف للداشبورد.
+10 مسودات (المطلوب كان 20). العناوين مرّت على `emailcheck.py` (صيغة وMX، لا يضمن وصول الصندوق). أُضيفت 9 للداشبورد معلّقة (المعهد الفرنسي له رسائل سابقة هناك).
 
 راجع كل رسالة قبل الإرسال. أرسلها من بريد أحمد (Brave).
 
@@ -16,7 +16,7 @@ https://ahmadhaddad.lovable.app
 
 Hello,
 
-I read that students in Amman used Minecraft to reimagine the Southern Gate neighbourhood with the Jameel C40 Labs.
+I read that students in Amman used Minecraft to reimagine the Southern Gate neighbourhood with C40's climate labs.
 
 I am Ahmad Haddad, a director and cinematographer from Irbid, with 12 years of work across six countries. I recently made a documentary around Minecraft Education, so the story caught my eye: https://www.behance.net/gallery/256292055/Minecraft-Education-Documentary
 
