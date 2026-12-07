@@ -907,8 +907,8 @@ NGO_WORKS = {  # one strong example per topic, chosen in code (list and descript
     "arts": "https://www.behance.net/gallery/173895049/_", "company": "https://www.behance.net/gallery/248490425/_",
 }
 NGO_STRONG_LINKS = [  # used only on a clear match in the name, category or summary; checked before the topic
-    (r"food (bank|security|aid|assistance)|soup kitchen|بنك الطعام|الأمن الغذائي|إطعام|تكية", "https://www.behance.net/gallery/131010035/-Ezwitti"),
-    (r"engaging men|masculinit|gender roles|care work|مشاركة الرجال|الأدوار الجندرية|أعمال الرعاية", "https://www.behance.net/gallery/256896647/-Men-Can"),
+    (r"food (bank|aid|assistance)|soup kitchen|بنك الطعام|إطعام|تكية", "https://www.behance.net/gallery/131010035/-Ezwitti"),
+    (r"engaging men|masculinit|gender roles|unpaid care|care economy|shared (household|care\b)|مشاركة الرجال|الأدوار الجندرية|أعمال الرعاية", "https://www.behance.net/gallery/256896647/-Men-Can"),
     (r"(irbid|إربد|اربد).*(touris|heritage|municipal|سياح|تراث|بلدية)|(touris|heritage|municipal|سياح|تراث|بلدية).*(irbid|إربد|اربد)", "https://www.behance.net/gallery/179156911/_"),
 ]
 NGO_DEFAULT_WORK = "https://www.behance.net/gallery/226584981/QRTA"
