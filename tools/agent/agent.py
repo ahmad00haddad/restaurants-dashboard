@@ -1054,6 +1054,20 @@ def mark_sent(mid, L):
     now = datetime.utcnow().isoformat()
     db.patch("lead_messages", {"id": mid}, {"review": "sent", "review_note": None, "draft": False, "sent_at": now, "created_at": now})
     after_send(L)
+    strike_card(mid, L)
+
+
+def strike_card(mid, L):
+    """However it was sent (Telegram, site, a script), its Telegram card is struck through and loses its buttons."""
+    try:
+        m = (db.get("lead_messages", select="tg_message_id,subject,body", id=f"eq.{mid}") or [{}])[0]
+        if m.get("tg_message_id") and STATE.get("chat"):
+            esc = lambda t: (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            to = recipients(L)[0] or L.get("phone") or ""
+            tg("editMessageText", chat_id=STATE["chat"], message_id=m["tg_message_id"], parse_mode="HTML", disable_web_page_preview=True,
+               text=f"✅ أُرسلت إلى {esc(L['name'])} — {esc(to)}\n\n<s>{esc(m.get('subject'))}\n\n{esc((m.get('body') or '')[:3000])}</s>")
+    except Exception as e:  # a card that cannot be edited never undoes a send
+        log("strike card failed:", e)
 
 
 def enqueue(mid, rush=False):

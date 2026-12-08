@@ -111,7 +111,9 @@ def send():
         if M[k][2] not in m["body"]:
             print(k, "skipped: the row does not hold the checked text")
             continue
-        print(k, "→", agent.approve(m["id"], None), flush=True)
+        res = agent.approve(m["id"], None)
+        agent.say(f"{res}\n{m['leads']['name']}")
+        print(k, "→", res, flush=True)
         if i < len(todo) - 1:
             time.sleep(75)
 
