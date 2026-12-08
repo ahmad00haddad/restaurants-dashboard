@@ -1,8 +1,8 @@
-# Morning start (Sun-Thu): VPN (Hiddify), Telegram, the agent, then the approval reminder. Sends no email.
+﻿# Morning start (Sun-Thu): VPN (Hiddify), Telegram, the agent, then the approval reminder. Sends no email.
 $d = $PSScriptRoot
 $log = Join-Path $d 'start_day.log'
 function Write-Day($m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m" | Add-Content $log -Encoding utf8 }
-if ((Get-Date).DayOfWeek -in 'Friday', 'Saturday') { exit 0 }
+# the agent starts every day; only the approval reminder below is Sun-Thu
 
 if (-not (Get-Process Hiddify -ErrorAction SilentlyContinue)) { Start-Process 'C:\Program Files\Hiddify\Hiddify.exe'; Write-Day 'Hiddify started' }
 
@@ -27,7 +27,7 @@ if (-not (Get-CimInstance Win32_Process -Filter "Name='python.exe' AND CommandLi
 }
 
 $h = (Get-Date).Hour
-if ($h -ge 8 -and $h -lt 11) {
+if ($h -ge 8 -and $h -lt 11 -and (Get-Date).DayOfWeek -notin 'Friday', 'Saturday') {
     Start-Sleep -Seconds 20
     Set-Location $d
     $env:PYTHONIOENCODING = 'utf-8'

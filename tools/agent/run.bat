@@ -8,5 +8,8 @@ if not exist agent.env (
 )
 if not exist .venv python -m venv .venv
 .venv\Scripts\python -m pip install -q httpx
+:loop
 .venv\Scripts\python agent.py
-pause
+echo Agent stopped, restarting in 15 seconds...
+timeout /t 15 /nobreak >nul
+goto loop
