@@ -2,3 +2,4 @@ agent.env
 state.json
 verify_cache.json
 .venv/
+daily_auto_state.json
