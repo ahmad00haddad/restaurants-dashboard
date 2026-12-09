@@ -5,7 +5,7 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "agent"))
 import agent
 GO = "--go" in sys.argv
-drafts = json.load(open(HERE / ("drafts-v2.json" if "--v2" in sys.argv else "drafts-round2.json"), encoding="utf-8"))
+drafts = json.load(open(HERE / ("drafts-v3.json" if "--v3" in sys.argv else "drafts-v2.json" if "--v2" in sys.argv else "drafts-round2.json"), encoding="utf-8"))
 master = {t["email"].lower(): t for t in json.load(open(HERE / "master-confirmed.json", encoding="utf-8"))}
 db = agent.db
 made = skipped = existing = 0
@@ -40,7 +40,7 @@ for d in drafts:
     if GO and L["id"] != "dry":
         ex = db.get("lead_messages", select="id,review", lead_id=f"eq.{L['id']}", draft="eq.true", review="in.(pending,approved)")
         if ex:
-            if "--v2" in sys.argv and ex[0]["review"] == "pending":
+            if ("--v2" in sys.argv or "--v3" in sys.argv) and ex[0]["review"] == "pending":
                 db.patch("lead_messages", {"id": ex[0]["id"]}, {"subject": d["subject"], "body": d["body"]}); print("updated:", d["name"])
             else:
                 print("has draft already:", d["name"])
