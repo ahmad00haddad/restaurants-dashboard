@@ -1216,7 +1216,10 @@ def on_text(msg):
         report()
     elif text == "/queue":
         n = len(db.get("lead_messages", select="id", review="eq.pending"))
-        say(f"في الانتظار: {n}")
+        wait = len(db.get("lead_messages", select="id", review="in.(approved,sending)"))
+        st = _load_state()
+        sent = st.get("sent_count", 0) if st.get("sent_day") == date.today().isoformat() else 0
+        say(f"📤 أُرسل اليوم: {sent}/{current_cap()[0]}\n⏳ موافَق عليها وتنتظر الإرسال: {wait}\n📝 تنتظر موافقتك: {n}")
         db.req("PATCH", "lead_messages", {"review": "eq.pending"}, {"tg_message_id": None})
         push_pending()
     elif text == "/works":
