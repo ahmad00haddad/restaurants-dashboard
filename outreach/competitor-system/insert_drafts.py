@@ -5,7 +5,7 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "agent"))
 import agent
 GO = "--go" in sys.argv
-drafts = json.load(open(HERE / "drafts-round2.json", encoding="utf-8"))
+drafts = json.load(open(HERE / ("drafts-v2.json" if "--v2" in sys.argv else "drafts-round2.json"), encoding="utf-8"))
 master = {t["email"].lower(): t for t in json.load(open(HERE / "master-confirmed.json", encoding="utf-8"))}
 db = agent.db
 made = skipped = existing = 0
@@ -38,8 +38,13 @@ for d in drafts:
     else:
         existing += 1
     if GO and L["id"] != "dry":
-        if db.get("lead_messages", select="id", lead_id=f"eq.{L['id']}", draft="eq.true", review="in.(pending,approved)"):
-            print("has draft already:", d["name"]); continue
+        ex = db.get("lead_messages", select="id,review", lead_id=f"eq.{L['id']}", draft="eq.true", review="in.(pending,approved)")
+        if ex:
+            if "--v2" in sys.argv and ex[0]["review"] == "pending":
+                db.patch("lead_messages", {"id": ex[0]["id"]}, {"subject": d["subject"], "body": d["body"]}); print("updated:", d["name"])
+            else:
+                print("has draft already:", d["name"])
+            continue
         db.req("POST", "lead_messages", body={"lead_id": L["id"], "channel": "email", "direction": "out", "subject": d["subject"], "body": d["body"],
                                               "draft": True, "review": "pending", "review_note": f"منافس {d['client']} · أولوية {d['priority']}"})
 print(("DONE" if GO else "DRY"), "new leads:", made, "existing leads:", existing, "skipped:", skipped)
