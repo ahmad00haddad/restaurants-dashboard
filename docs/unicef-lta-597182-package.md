@@ -45,6 +45,8 @@ Suggested USD day rates, converted from the Faii House quote builder (JOD 200 / 
 | Video editing | 210 |
 | Colour grading | 210 |
 
+Unit check: the quote builder prices editing and grading per deliverable (150 JOD), not per day. Confirm the day rate for those two.
+
 ## 4. CV
 E:\CV\Ahmad Haddad - Cinematographer CV 2026 (EN).pdf
 
