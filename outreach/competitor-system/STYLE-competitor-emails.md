@@ -4,6 +4,8 @@ Final and binding for every draft in `outreach/competitor-system/`. It replaces 
 Sources: `docs/outreach-style-guide.md`, `tools/agent/local_ai.py` (INTROS, CLOSES, OPT_OUT, AI_TELLS, ngo_letter, finish), sent_all.json, memories first-email-style / reply-style / no-free-work.
 Core principle: **fixed text carries the voice, variable text carries the person.** Only two sentences are written per lead: the FACT and the IDEA. Everything else is chosen from the lists below.
 
+> **UPDATE (Ahmad's decision):** block 2 (the fact line) is REMOVED from the email body. The email goes greeting → intro → idea → example → close → signature. The fact is kept only as internal data to anchor the idea.
+
 ## 1. Skeleton (exact order, 7 blocks, blank line between blocks)
 
 | # | Block | Type | Rule |
