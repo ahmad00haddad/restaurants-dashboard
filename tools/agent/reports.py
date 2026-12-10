@@ -113,6 +113,7 @@ def full(agent, leads):
     best = sorted([l for l in leads if l["status"] == "new" and l["score"] is not None and (l["email"] or l["phone"])], key=lambda l: -l["score"])
     pipe = sum(float(l["deal_value"] or 0) for l in leads if l["status"] in ("replied", "meeting"))
     won = sum(float(l["deal_value"] or 0) for l in leads if l["status"] == "won")
+    contacted = Counter(KIND.get(l["kind"] or "other", "أخرى") for l in leads if l["status"] not in ("new", "skip"))
     radar = ""
     try:
         opp = agent.db.get("opportunities", select="title,deadline,status", status="in.(new,saved,applying)", deadline=f"lte.{(date.today() + timedelta(days=14)).isoformat()}",
@@ -132,5 +133,6 @@ def full(agent, leads):
              radar or None,
              "🎯 أفضل جدد: " + "، ".join(f"{l['name']} ({l['score']})" for l in best[:5]),
              f"🛡 ارتدادات 7 أيام: {bounces}" + (" ⚠️ مرتفعة: جمّد النظام رفع الحد" if rate > 0.04 else " (سليم)"),
-             f"💰 {len(leads)} عميل · تواصلنا مع {sum(1 for l in leads if l['status'] not in ('new', 'skip'))} · قيد التفاوض {pipe:.0f} د.أ · صفقات {won:.0f} د.أ"]
+             f"💰 {len(leads)} عميل · تواصلنا مع {sum(contacted.values())} · قيد التفاوض {pipe:.0f} د.أ · صفقات {won:.0f} د.أ"
+             + "".join(f"\n   • {k}: {n}" for k, n in contacted.most_common())]
     return "\n\n".join(x for x in lines if x)
