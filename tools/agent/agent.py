@@ -140,6 +140,8 @@ def _tg_post(method, p):
 
 
 def tg(method, **p):
+    if method in ("sendMessage", "editMessageText") and not p.get("parse_mode") and MD_LINK.search(p.get("text") or ""):
+        p.update(text=link_html(p["text"]), parse_mode="HTML")  # cards show link names, like the email
     try:
         r = _tg_post(method, p)
         j = r.json()
@@ -158,19 +160,31 @@ def say(text, **kw):
 
 
 # ---------------- Gmail ----------------
+MD_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")  # [name](url): the reader sees the name, the link is hidden
+
+
+def link_html(text):
+    """Escaped HTML where [name](url) shows only the name and a bare url stays clickable."""
+    import html as _html
+    esc = _html.escape(text, quote=False)
+    return re.sub(MD_LINK.pattern + r"|(https?://[^\s<]+)",
+                  lambda m: f'<a href="{m[2]}">{m[1]}</a>' if m[1] else f'<a href="{m[3]}">{m[3]}</a>', esc)
+
+
 def build_mime(body):
-    """Plain text for English. Arabic gets an HTML part with dir=rtl (Gmail shows plain text left-to-right) plus the plain-text fallback."""
-    if len(re.findall(r"[؀-ۿ]", body)) < len(re.findall(r"[A-Za-z]", body)):
+    """Plain text for English without named links. Otherwise an HTML part (dir=rtl for Arabic) plus the plain-text fallback."""
+    plain = MD_LINK.sub(r"\1: \2", body)
+    words = URL_RX.sub("", MD_LINK.sub(r"\1", body))
+    ar = len(re.findall(r"[؀-ۿ]", words)) >= len(re.findall(r"[A-Za-z]", words))
+    if not ar and not MD_LINK.search(body):
         return MIMEText(body, "plain", "utf-8")
     from email.mime.multipart import MIMEMultipart
-    import html as _html
-    esc = _html.escape(body)
-    esc = re.sub(r"(https?://[^\s<]+)", r'<a href="\1" dir="ltr">\1</a>', esc)
-    paras = "".join(f'<p dir="rtl" style="margin:0 0 14px">{p.replace(chr(10), "<br>")}</p>' for p in esc.split("\n\n"))
-    html_body = (f'<div dir="rtl" lang="ar" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;'
+    d, lang, side = ("rtl", "ar", "right") if ar else ("ltr", "en", "left")
+    paras = "".join(f'<p dir="{d}" style="margin:0 0 14px">{p.replace(chr(10), "<br>")}</p>' for p in link_html(body).split("\n\n"))
+    html_body = (f'<div dir="{d}" lang="{lang}" style="direction:{d};text-align:{side};font-family:Tahoma,Arial,sans-serif;'
                  f'font-size:15px;line-height:1.8;color:#222">{paras}</div>')
     alt = MIMEMultipart("alternative")
-    alt.attach(MIMEText(body, "plain", "utf-8"))
+    alt.attach(MIMEText(plain, "plain", "utf-8"))
     alt.attach(MIMEText(html_body, "html", "utf-8"))
     return alt
 
@@ -802,8 +816,8 @@ def gate(m, L):
         first = L.get("status") in ("new", None)
         if first and not subj.strip():
             why.append("بلا عنوان (Subject)")
-        if first and len({u.rstrip("/.,") for u in URL.findall(body)}) > 2:
-            why.append("أكثر من رابطين في رسالة أولى")
+        if first and len({u.rstrip("/.,") for u in URL.findall(body)}) > 3:
+            why.append("أكثر من ثلاثة روابط في رسالة أولى")
     if len(body.strip()) < 40:
         why.append("الرسالة قصيرة جداً أو فارغة")
     if UNFILLED.search(subj) or UNFILLED.search(body):
@@ -899,7 +913,7 @@ def card(m):
 
 WORKS_FILE = Path(__file__).with_name("works.json")
 SITE_URLS = ("ahmadhaddad.lovable.app", "faiihouse.lovable.app", "behance.net/ahmad00haddad", "behance.com/ahmad00haddad", "nas-irbid.lovable.app")
-URL_RX = re.compile(r"https?://[^\s<>\"]+")
+URL_RX = re.compile(r"https?://[^\s<>\"()\[\]]+")
 
 
 def load_works():
