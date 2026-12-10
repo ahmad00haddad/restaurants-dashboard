@@ -718,6 +718,9 @@ _allowed = {"t": 0, "urls": set()}
 # The example works the templates link to, plus the portfolio: always allowed, whatever agent.env says (it only ADDS links).
 BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.lovable.app,behance.net/ahmad00haddad,behance.com/ahmad00haddad,"
                  "behance.net/gallery/243985595/_,behance.net/gallery/243985595,"
+                 "behance.net/gallery/233502359/arafa,behance.net/gallery/215468403/khanzaid-,"
+                 "behance.net/gallery/249893537/astrolabe-coffee-house,behance.net/gallery/206884241/em-sherif-cafe-amman,"
+                 "behance.net/gallery/193736153/mothers-day-tabarak-al-rahman-jewellery,"
                  "behance.net/gallery/248490425/_,behance.net/gallery/248490425,"
                  "behance.net/gallery/242646259/duroub-with-alma,behance.net/gallery/242646259,"
                  "behance.net/gallery/237148893/duroub-school,behance.net/gallery/237148893,"
