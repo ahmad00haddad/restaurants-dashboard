@@ -29,12 +29,13 @@ Answer B, why this residency / communal living (about 100 words), paste:
 - To: contact@sia-promotion.org ; one PDF (max 5 MB) with CV, portfolio (images + links), residency proposal; state preferred dates. Rolling to 31 March 2027. Results within a month.
 - Costs: JPY 22,000 per week of studio use; travel, lodging, living costs on Ahmad. Free public event required. Copyright stays with the artist.
 - Held back because it needs Ahmad's own money. If he wants to go anyway (cheapest in this list, 1 week possible), tell Claude and the PDF + email will be sent.
+- 2026-12-10: Gmail draft saved (ahmad000haddad) with PDF applications/sado-2027/. NOT sent. Draft text below is the older version.
 - Draft email (English):
 > Subject: Residency application, Ahmad Haddad (documentary / cinematography)
 >
 > Dear Sado International Art Promotion Organization,
 >
-> I would like to apply for a short stay at the Sado Island residency, one to two weeks, in spring 2027 (dates open, I can follow your calendar). I am a director and cinematographer from Irbid, Jordan, and I run the small production house FAII HOUSE. My CV, portfolio and a one-page proposal are attached in one PDF.
+> I would like to apply for a short stay at the Sado Island residency, one to two weeks, in spring 2027 (dates open, I can follow your calendar). I am a director and cinematographer from Irbid, Jordan, and I lead Faii House, a team of young freelancers in Irbid. My CV, portfolio and a one-page proposal are attached in one PDF.
 >
 > The proposal: a short observational film, about 8 minutes, on one working day of people on Sado and the sounds and light of the island, made with the residents' agreement and shown to them first. For the required public event I would hold an open studio with the rough cut and a conversation. I speak English; I will manage my own travel and daily life.
 >
