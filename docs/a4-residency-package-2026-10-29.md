@@ -57,7 +57,7 @@ ahmad000haddad@gmail.com · +962 79 925 6345
 
 **Format:** short documentary, 12–15 minutes, plus a set of stills and a public screening at the end of the residency.
 
-**Idea.** In Irbid, where I live, a city that has grown quickly in my lifetime, the people I like to film are the ones who keep something old alive inside something new: a baker who still opens before dawn in a street of new shops, a man who keeps pigeons on a rooftop between new buildings. Your call describes the same tension in Chengdu, between a long history and fast modernization on the southern side of the city. I want to find one person in or near the A4 district who does an old kind of work in this new place, and follow their day for several weeks.
+**Idea.** In Irbid, where I live, a city that has grown quickly in my lifetime, the people I like to film are the ones who keep something old alive inside something new, like the shop owners, craftspeople and families in my documentary series Nas Irbid. Your call describes the same tension in Chengdu, between a long history and fast modernization on the southern side of the city. I want to find one person in or near the A4 district who does an old kind of work in this new place, and follow their day for several weeks.
 
 **Method.** The first week I only walk, listen and drink tea with the "Super Agent" A4 pairs me with; the subject is chosen with that person, not imagined from outside. Then I film with one camera, natural light and a small sound kit, mostly at the same hours each day so the change of the place can be seen around a routine that stays the same. Nobody is filmed without clear consent, and the person whose story it is sees the cut first and decides what is shown. Interviews are translated with help from the A4 team and subtitled in Chinese and English.
 
@@ -79,7 +79,7 @@ ahmad000haddad@gmail.com · +962 79 925 6345
 
 **形式：**12至15分钟的短纪录片，一组静态照片，以及驻留结束时的一场公开放映。
 
-**构想。**我住在约旦的伊尔比德，这座城市在我成长的这些年里变化很快。我最喜欢拍的，是那些在新事物里守着旧东西的人：在一条新店林立的街上仍然天亮前开门的面包师，在新楼之间的屋顶上养鸽子的人。贵中心的征集说明写到，成都南边同样存在悠久历史与快速现代化之间的张力。我希望在A4所在的区域或附近，找到一位在这片新地方从事老行当的人，并跟拍他/她几周的日常。
+**构想。**我住在约旦的伊尔比德，这座城市在我成长的这些年里变化很快。我最喜欢拍的，是那些在新事物里守着旧东西的人，比如我的纪录系列《Nas Irbid》里的店主、手艺人和家庭。贵中心的征集说明写到，成都南边同样存在悠久历史与快速现代化之间的张力。我希望在A4所在的区域或附近，找到一位在这片新地方从事老行当的人，并跟拍他/她几周的日常。
 
 **方法。**第一周我只走路、倾听，和A4为我配对的"超级经纪人"一起喝茶；拍摄对象由我们一起选定，而不是从外面想象出来。之后我用一台摄影机、自然光和简单的录音设备拍摄，尽量每天在相同的时间拍，让地方的变化围绕一个不变的日常显现出来。未经明确同意，不拍摄任何人；故事的主人第一个看到剪辑版本，并决定哪些内容可以出现。采访在A4团队的帮助下翻译，并配中英文字幕。
 
