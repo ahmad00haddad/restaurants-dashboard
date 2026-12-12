@@ -309,6 +309,10 @@ def check_bounces(days=7, limit=100):
 
 FREE_MAIL = {"gmail.com", "googlemail.com", "hotmail.com", "outlook.com", "live.com", "yahoo.com", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com"}
 AUTO_SUBJ = re.compile(r"automatic reply|auto.?reply|out of (the )?office|autoreply|away from|on leave|رد تلقائي|ردّ تلقائي|إجابة تلقائية|خارج المكتب", re.I)
+# Big platforms write to everyone: never a client's own domain (a lead saved as press@google.com caught Google One support mail).
+PLATFORM_MAIL = {"google.com", "facebookmail.com", "meta.com", "instagram.com", "linkedin.com", "youtube.com", "microsoft.com", "apple.com"}
+AUTO_BODY = re.compile(r"thank you for contacting|automated (message|reply|response)|this is an automatic|auto-?reply|higher-than-usual volume|"
+                       r"verify that you are a real|verification was received|email address has been changed|رسالة تلقائية|تم استلام بريدكم", re.I)
 SYSTEM_SENDER = re.compile(r"^(postmaster|mailer-daemon|no-?reply|do-?not-?reply|notifications?|newsletters?|bounces?)@", re.I)
 BOUNCE_SUBJ = re.compile(r"undeliverable|delivery (status|has failed|failure)|mail delivery failed|returned mail|not delivered", re.I)
 QUOTE_START = re.compile(r"^(on .{5,200} wrote:|في .{5,200} كتب.{0,20}:|-{2,}\s*original message|from:\s|sent from my|من:\s)", re.I | re.M)
@@ -338,6 +342,8 @@ def _plain_body(msg):
 def _lead_for(addr, is_reply):
     """The lead this sender belongs to: exact email first, else same company domain (never for gmail/hotmail…) among leads we
     wrote to, and only when the mail really answers something (Re: / In-Reply-To) — a newsletter from their domain is not a reply."""
+    if addr.split("@")[-1] in PLATFORM_MAIL:
+        return None
     rows = db.get("leads", select="id,name,status,email,followups", email=f"ilike.{addr}", deleted_at="is.null", limit="2") \
         or db.get("leads", select="id,name,status,email,followups", deleted_at="is.null", limit="2", **{"profile->contact->>email": f"eq.{addr}"})         or db.get("leads", select="id,name,status,email,followups", deleted_at="is.null", limit="2", profile=f'cs.{{"alt_emails":["{addr}"]}}')
     if rows:
@@ -361,21 +367,25 @@ def _norm(t):
     return re.sub(r"[^\w\s]", " ", t)
 
 
+def _subj(t):
+    return _norm(re.sub(r"(?i)^\s*((re|aw|sv|fw|fwd|رد)\s*:\s*)+", "", t or "")).split()
+
+
 def _lead_by_content(subject, body):
-    """A colleague answers from another address (the party's women's secretary replied from her own Gmail): find the lead we wrote to by its
-    name appearing in the reply. Only leads already contacted; exactly one match, otherwise None (a person attaches it)."""
-    text = _norm(f"{subject}\n{body}")
-    rows = db.get("leads", select="id,name,status,email,followups,profile", deleted_at="is.null", status="in.(contacted,replied,meeting)", limit="1000")
-    hits = []
-    for L in rows:
-        words = [w for w in _norm(L["name"]).split() if len(w) >= 3 and w not in GENERIC_NAME_WORDS]
-        if len(words) >= 2 and all(w in text for w in words[:3]):
-            hits.append((len(words), L))
-    if not hits:
+    """A colleague answers from another address (the party's women's secretary replied from her own Gmail): find the lead by the SUBJECT we
+    sent. Name words found in the text attached unrelated mail ("new"+"english" caught a residency rejection), so only a reply whose subject
+    is one of ours, sent to exactly one lead, is accepted; anything else goes to the "could not match" notice."""
+    if not re.match(r"(?i)\s*(re|aw|sv|رد)\s*:", subject or ""):
         return None
-    best = max(h[0] for h in hits)
-    top = [h[1] for h in hits if h[0] == best]
-    return top[0] if len(top) == 1 else None
+    want = _subj(subject)
+    if len(want) < 3:
+        return None
+    outs = db.get("lead_messages", select="subject,lead_id", direction="eq.out", draft="eq.false", order="created_at.desc", limit="1000")
+    ids = {o["lead_id"] for o in outs if _subj(o.get("subject")) == want}
+    if len(ids) != 1:
+        return None
+    rows = db.get("leads", select="id,name,status,email,followups,profile", id=f"eq.{ids.pop()}", deleted_at="is.null", limit="1")
+    return rows[0] if rows else None
 
 
 def _remember_alt_email(L, addr):
@@ -429,7 +439,7 @@ def check_inbox():
                         say(f"📩 رسالة من {addr} لم أستطع ربطها بعميل:\nالموضوع: {subject or '—'}\n────────\n{_plain_body(msg)[:900]}\n────────\nافتحها في Gmail، وإن كانت ردّاً على عميل فأضف إيميلها إلى صفحته.")
                     seen.append(mid)
                     continue
-            auto = bool(msg.get("Auto-Submitted", "no").lower() != "no" or msg.get("X-Autoreply") or AUTO_SUBJ.search(subject))
+            auto = bool(msg.get("Auto-Submitted", "no").lower() != "no" or msg.get("X-Autoreply") or AUTO_SUBJ.search(subject) or AUTO_BODY.search(_plain_body(msg)[:600]))
             try:
                 when = parsedate_to_datetime(msg.get("Date")).astimezone().isoformat()
             except Exception:
