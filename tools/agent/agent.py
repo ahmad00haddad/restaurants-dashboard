@@ -971,6 +971,21 @@ def buttons(mid):
 
 
 _push_lock = threading.Lock()
+_unsaved_cards = {}  # draft id -> Telegram message id that is on the phone but not yet written to the database
+
+
+def save_card(mid, tg_id):
+    """Remember which Telegram message shows this draft. Without it the same card is sent again every minute, so the
+    write is retried (writing the same id twice is harmless) and kept in memory until it lands."""
+    _unsaved_cards[mid] = tg_id
+    for attempt in range(4):
+        try:
+            db.patch("lead_messages", {"id": mid}, {"tg_message_id": tg_id})
+            _unsaved_cards.pop(mid, None)
+            return
+        except Exception as e:
+            log("card id not saved:", str(e)[:100])
+            time.sleep(2 * (attempt + 1))
 
 
 def push_pending():
@@ -983,6 +998,9 @@ def push_pending():
 def _push_pending():
     rows = db.get("lead_messages", select="*,leads(*)", review="eq.pending", tg_message_id="is.null", order="created_at", limit="10")
     for m in rows:
+        if m["id"] in _unsaved_cards:  # already on the phone: only record it
+            save_card(m["id"], _unsaved_cards[m["id"]])
+            continue
         text = card(m)
         body = m.get("body") or ""
         if len(re.findall(r"[A-Za-z]", body)) > 3 * len(re.findall(r"[؀-ۿ]", body)) + 20:  # mostly English
@@ -997,7 +1015,7 @@ def _push_pending():
                 log("translation failed:", e)
         r = say(text, reply_markup=buttons(m["id"]))
         if r:
-            db.patch("lead_messages", {"id": m["id"]}, {"tg_message_id": r["message_id"]})
+            save_card(m["id"], r["message_id"])
 
 
 def after_send(L):
