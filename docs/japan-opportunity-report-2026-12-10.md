@@ -100,7 +100,7 @@
 | [Akiyoshidai AIAV](https://aiav.jp/29507/) | إقامة حتى شهرين | نعم بشرط توصية أو منحة | لا | كامل | **17/1/2027** | مفتوحة | C |
 | Sado Island AIR: contact@sia-promotion.org ([التفاصيل](japan-packages-2026-10-26.md)) | إقامة أسبوع فأكثر | نعم | لا | لا | مستمر حتى 31/3/2027 | مفتوحة | E |
 | L-AIR Himeji: info@l-air.or.jp | إقامة | غير مؤكد | غير مؤكد | غير مؤكد | أُرسل طلبك 26/10 | بانتظار رد | ؟ |
-| Space Department Nara | إقامة | نعم | لا | مدفوع (~1,400$/شهر) | حتى 31/8/2027 | مفتوحة | E |
+| Space Department Nara | إقامة | نعم | لا | مدفوع (~1,000 دينار/شهر) | حتى 31/8/2027 | مفتوحة | E |
 | ARCUS / AiRK Kobe وأمثالها | إقامة | نعم | لا | مدفوع | متفرقة | مدفوعة | E |
 | [MEXT Research Student](https://www.jordan.emb-japan.go.jp/itpr_ja/11_000001_01614.html) | منحة دراسة طويلة | نعم | كامل | من راتب ~675 ديناراً | ~نيسان–أيار 2027 | قادمة؛ ضعيفة لك | A* |
 | [Rotary Peace Fellowship ICU](https://www.icu.ac.jp/en/academics/gs/specialprogram/) | ماجستير سنتان | نعم | ممول | ممول | شباط–15/5/2027 | قادمة؛ ضعيفة لك | A* |
