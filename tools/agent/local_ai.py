@@ -1499,11 +1499,11 @@ def lookalike_first(L, team, seg):
         body = [f"السادة في {name} المحترمين،", "أنا أحمد حدّاد، مخرج ومدير تصوير من إربد، أعمل مع فريقي على أفلام وفيديوهات للمؤسسات والشركات.",
                 f"{similar}\n{seg['work']}", bridge, "وإن لم يكن هذا وقته فلا بأس، وكل التوفيق لكم.",
                 f"أحمد حدّاد\nمخرج ومدير تصوير، FAII HOUSE\nبعض أعمالي: {SITES['personal']}"]
-        return f"فيديو لـ {name}", "\n\n".join(body)
+        return f"فيديو لـ {name}", no_city("\n\n".join(body), L)
     body = [f"Dear {name} team,", "I'm Ahmad Haddad, a director and cinematographer from Irbid, Jordan; with my team I make films and videos for organisations and companies.",
             f"{similar}\n{seg['work']}", bridge, "If the timing isn't right, no problem at all, and all the best.",
             f"Ahmad Haddad\n{team.get('senderRole') or 'Director & Cinematographer'}, {team.get('company') or 'FAII HOUSE'}\nSelected work: {SITES['personal']}"]
-    return f"A film for {name}", "\n\n".join(body)
+    return f"A film for {name}", no_city("\n\n".join(body), L)
 
 
 def write(L, team, history, channel, mode, hint, model):
@@ -1636,7 +1636,7 @@ ALL_CLIENT_NAMES = NGO_PROOF + FOOD_PROOF + ["Sirr Al-Dawa", "Sir Al Dawa", "س�
 def intro_for(L, lang):
     import hashlib
     opts = INTROS[sector(L)]["ar" if lang == "ar" else "en"]
-    return opts[int(hashlib.md5(str(L.get("id") or L.get("name")).encode()).hexdigest(), 16) % len(opts)]
+    return no_city(opts[int(hashlib.md5(str(L.get("id") or L.get("name")).encode()).hexdigest(), 16) % len(opts)], L)
 
 
 def wrong_proof(L, body):
@@ -1739,8 +1739,17 @@ def _dedupe_sentences(paras):
     return out
 
 
+def no_city(text, L):
+    """Ahmad's rule: say he is from Irbid only to an Irbid company; elsewhere it reads as if he only films there."""
+    if re.search(r"irbid|[إا]ربد", f"{L.get('city') or ''} {L.get('name') or ''}", re.I):
+        return text
+    text = re.sub(r"(cinematographer) from Irbid(, Jordan)?", r"\1 from Jordan", text)
+    return re.sub(r"(مدير تصوير) من [إا]ربد", r"\1", text)
+
+
 def finish(body, L, team, lang="en", mode="first"):
     """Deterministic polish: no em dashes, no stray links, no praise filler, a calm close, one signature with the one right site."""
+    body = no_city(body, L)
     body = re.sub(r"\s*—\s*", "، " if re.search(r"[؀-ۿ]", body) else ", ", body.strip())
     body = re.sub(r"https?://\S+", "", body).strip()
     body = re.sub(r"^.*\|.*\|.*$", "", body, flags=re.M)  # a pasted 'title | url | tags' line
