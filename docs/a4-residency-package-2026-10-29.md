@@ -1,4 +1,4 @@
-# A4 Residency Art Center, Chengdu — 2028 cycle (ready for Ahmad to send)
+# A4 Residency Art Center, Chengdu — 2028 cycle (SENT 2026-12-12)
 
 - Call: https://www.a4artmuseum.com/en/a4-residencyartcenter/residing/latest-recruitment/
 - Fully funded fellowship: 8+ weeks, private studio + housing, round-trip economy airfare (set budget), RMB 10,000 production grant. No fee. Open to film.
@@ -7,7 +7,7 @@
 - Subject (required format): `A4 International Residency Application – Ahmad Haddad – 2028 Spring`
 - Required, **all in English AND Chinese**: personal photo, portfolio, CV, project proposal, plus the "2027 Application Form.doc" on the call page.
 
-## Why not sent today (needs Ahmad)
+## History: why not sent on 2026-10-29
 1. The application form (.doc) must be downloaded from the call page and filled; I may not download files without Ahmad's go-ahead.
 2. The CV must also be in Chinese (his CV is an image PDF). The proposal below is ready in both languages; the CV and portfolio captions still need a Chinese version.
 3. A personal photo (the one used on the Sixi application works).
