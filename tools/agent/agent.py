@@ -93,7 +93,15 @@ class DB:
         h = {"apikey": self.key, "Authorization": f"Bearer {self.token}", "Content-Type": "application/json"}
         if prefer:
             h["Prefer"] = prefer
-        r = httpx.request(method, f"{self.url}/rest/v1/{table}", params=params, json=body, headers=h, timeout=30)
+        for attempt in range(4):  # the VPN/proxy drops connections now and then
+            try:
+                r = httpx.request(method, f"{self.url}/rest/v1/{table}", params=params, json=body, headers=h, timeout=30)
+                break
+            except httpx.TransportError as e:
+                # a read is safe to repeat; a write only when the request never left (a repeat could insert or claim twice)
+                if attempt == 3 or not (method == "GET" or isinstance(e, (httpx.ConnectError, httpx.ConnectTimeout))):
+                    raise
+                time.sleep(2 * (attempt + 1))
         if r.status_code >= 300:
             raise RuntimeError(f"{method} {table}: {r.text[:300]}")
         return r.json() if r.text else None
