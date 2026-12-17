@@ -51,12 +51,12 @@ SEGMENTS = {
                "I think your books could reach parents and children the same way. Happy to talk about it."),
     },
     "heritage": {
-        "work": "https://www.behance.net/gallery/133944345/_",
+        "work": "https://www.behance.net/gallery/179156911/_",
         "kind": "org", "cities": ["Irbid", "Amman", "Salt", "Jerash", "Madaba", "Karak", "Ajloun"],
         "terms": ["museum", "cultural center", "heritage house", "art gallery"],
-        "ar": ("صوّرتُ فيلماً وثائقياً قصيراً عن متحف تراثي في إربد، وهذا هو:",
+        "ar": ("صوّرتُ فيلماً وثائقياً قصيراً عن التراث والسياحة في بني كنانة بإربد، وهذا هو:",
                "أظن أن ما لديكم يستحق فيلماً مشابهاً يرويه المكان وأهله. يسعدني أن نتحدث عن الفكرة."),
-        "en": ("I filmed a short documentary about a heritage museum in Irbid; here it is:",
+        "en": ("I filmed a short documentary about heritage and tourism in Bani Kinana, Irbid; here it is:",
                "I think your place deserves a similar film, told by the place and its people. Happy to talk about the idea."),
     },
     "fitness": {

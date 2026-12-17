@@ -310,7 +310,7 @@ def check_bounces(days=7, limit=100):
 FREE_MAIL = {"gmail.com", "googlemail.com", "hotmail.com", "outlook.com", "live.com", "yahoo.com", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com"}
 AUTO_SUBJ = re.compile(r"automatic reply|auto.?reply|out of (the )?office|autoreply|away from|on leave|رد تلقائي|ردّ تلقائي|إجابة تلقائية|خارج المكتب", re.I)
 # Big platforms write to everyone: never a client's own domain (a lead saved as press@google.com caught Google One support mail).
-PLATFORM_MAIL = {"google.com", "facebookmail.com", "meta.com", "instagram.com", "linkedin.com", "youtube.com", "microsoft.com", "apple.com"}
+PLATFORM_DOMAINS = {"google.com", "facebookmail.com", "meta.com", "instagram.com", "linkedin.com", "youtube.com", "microsoft.com", "apple.com"}
 AUTO_BODY = re.compile(r"thank you for contacting|automated (message|reply|response)|this is an automatic|auto-?reply|higher-than-usual volume|"
                        r"verify that you are a real|verification was received|email address has been changed|رسالة تلقائية|تم استلام بريدكم", re.I)
 SYSTEM_SENDER = re.compile(r"^(postmaster|mailer-daemon|no-?reply|do-?not-?reply|notifications?|newsletters?|bounces?)@", re.I)
@@ -342,7 +342,7 @@ def _plain_body(msg):
 def _lead_for(addr, is_reply):
     """The lead this sender belongs to: exact email first, else same company domain (never for gmail/hotmail…) among leads we
     wrote to, and only when the mail really answers something (Re: / In-Reply-To) — a newsletter from their domain is not a reply."""
-    if addr.split("@")[-1] in PLATFORM_MAIL:
+    if addr.split("@")[-1] in PLATFORM_DOMAINS:
         return None
     rows = db.get("leads", select="id,name,status,email,followups", email=f"ilike.{addr}", deleted_at="is.null", limit="2") \
         or db.get("leads", select="id,name,status,email,followups", deleted_at="is.null", limit="2", **{"profile->contact->>email": f"eq.{addr}"})         or db.get("leads", select="id,name,status,email,followups", deleted_at="is.null", limit="2", profile=f'cs.{{"alt_emails":["{addr}"]}}')
@@ -742,11 +742,9 @@ BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.lovable.app,behance.net/ahma
                  "behance.net/gallery/248490425/_,behance.net/gallery/248490425,"
                  "behance.net/gallery/242646259/duroub-with-alma,behance.net/gallery/242646259,"
                  "behance.net/gallery/237148893/duroub-school,behance.net/gallery/237148893,"
-                 "behance.net/gallery/126287243/_,behance.net/gallery/126287243,"
                  "behance.net/gallery/240973859/_,behance.net/gallery/240973859,"
                  "behance.net/gallery/226584981/qrta,behance.net/gallery/226584981,"
                  "behance.net/gallery/206048153/rajaa-usaid,behance.net/gallery/206048153,"
-                 "behance.net/gallery/225987725/_,behance.net/gallery/225987725,"
                  "behance.net/gallery/248817069/-qrta,behance.net/gallery/248817069,"
                  "behance.net/gallery/256896647/-men-can,behance.net/gallery/256896647,"
                  "behance.net/gallery/173895049/_,behance.net/gallery/173895049,"
@@ -755,6 +753,11 @@ BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.lovable.app,behance.net/ahma
                  "behance.net/gallery/256801237/erasmus-event,behance.net/gallery/256801237,"
                  "behance.net/gallery/256292055/minecraft-education-documentary,behance.net/gallery/256292055,"
                  "behance.net/gallery/131010035/-ezwitti,behance.net/gallery/131010035")
+
+
+# Films Ahmad struck off (docs/films-list.md): never sent, whatever else allows the link.
+STRUCK = re.compile(r"behance\.(?:net|com)/gallery/(225987725|118091347|97215567|98788367|201461427|133992723|109517925|107906989|173894345|"
+                    r"133944345|94344913|84553343|251521863|190660973|126287243|105726903|143277499|135123435|189485833)\b", re.I)
 
 
 def allowed_urls():
@@ -848,6 +851,8 @@ def gate(m, L):
             why.append(f"عبارة ممنوعة: «{b}»")
     if PRICE.search(body) and L.get("status") in ("new", "contacted", None):
         why.append("تذكر سعراً في رسالة تعريف — الأسعار فقط بعد أن يردّوا")
+    if STRUCK.search(body):
+        why.append("فيها فيلم شطبتَه من قائمتك — بدّله بزر 🎬")
     ok = allowed_urls()
     for u in URL.findall(body):
         n = u.rstrip("/.,").lower().replace("https://", "").replace("http://", "").replace("www.", "")
