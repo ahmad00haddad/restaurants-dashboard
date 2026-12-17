@@ -707,6 +707,17 @@ def is_rush(m, L):
             or L.get("status") in ("replied", "meeting") or bool(L.get("needs_reply")))
 
 
+def tier(m):
+    """Ahmad's queue order (2026-12-17): organisations and companies, then Astrolabe-film drafts (roasteries), then Duroub-film
+    drafts (schools), then the rest (restaurants, jewellery)."""
+    body = m.get("body") or ""
+    if (m.get("leads") or {}).get("kind") in ("ngo", "org"):
+        return 0
+    if re.search(r"gallery/(248490425|249893537)", body):
+        return 1
+    return 2 if re.search(r"gallery/(242646259|237148893)", body) else 3
+
+
 def in_send_window():
     """Working hours on working days (local PC time): mail arrives when people read it."""
     h0, h1 = (int(x) for x in E.get("SEND_HOURS", "9-17").split("-"))
@@ -1161,8 +1172,9 @@ def hold_capped(mid, e):
 def send_site_approved():
     """The sending queue (approved on Telegram or the site). Urgent ones and WhatsApp/Instagram go at once. Other emails go ONE
     at a time, 8–20 random minutes apart, in working hours only: a burst of identical-looking mail is what spam filters catch."""
-    rows = db.get("lead_messages", select="id,tg_message_id,channel,review_note,leads(status,signal,signal_until,needs_reply)",
-                  review="eq.approved", order="created_at", limit="50")
+    rows = db.get("lead_messages", select="id,tg_message_id,channel,review_note,body,leads(kind,status,signal,signal_until,needs_reply)",
+                  review="eq.approved", order="created_at", limit="1000")
+    rows.sort(key=tier)
     capped = STATE.get("capped_day") == date.today().isoformat()
     urgent = [m for m in rows if m["channel"] != "email" or is_rush(m, m.get("leads") or {})]
     normal = [m for m in rows if m not in urgent]

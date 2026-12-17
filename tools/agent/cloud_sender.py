@@ -48,8 +48,9 @@ def main():
         agent.check_bounces()
     except Exception as e:
         print("bounce check failed:", type(e).__name__)
-    rows = db.get("lead_messages", select="id,channel,review_note,leads(status,signal,signal_until,needs_reply)",
-                  review="eq.approved", channel="eq.email", order="created_at", limit="50")
+    rows = db.get("lead_messages", select="id,channel,review_note,body,leads(kind,status,signal,signal_until,needs_reply)",
+                  review="eq.approved", channel="eq.email", order="created_at", limit="1000")
+    rows.sort(key=agent.tier)
     urgent = [m for m in rows if agent.is_rush(m, m.get("leads") or {})]
     normal = [m for m in rows if m not in urgent] if agent.in_send_window() else []
     batch = urgent + normal[:1]
