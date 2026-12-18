@@ -407,44 +407,45 @@ def check_inbox():
     replies = []
     try:
         box.login(E["GMAIL_USER"], E["GMAIL_APP_PASSWORD"].replace(" ", ""))
-        box.select("INBOX", readonly=True)
-        _, ids = box.search(None, f'(SINCE {since} NOT FROM "{me}" NOT FROM "mailer-daemon")')
-        ids = ids[0].split()[-200:]
-        heads = []
-        if ids:  # all headers in ONE round trip (the Telegram buttons wait while this runs)
-            _, data = box.fetch(b",".join(ids), "(BODY.PEEK[HEADER.FIELDS (FROM MESSAGE-ID SUBJECT IN-REPLY-TO REFERENCES LIST-UNSUBSCRIBE PRECEDENCE)])")
-            heads = [(re.match(rb"(\d+)", d[0]).group(1), _email.message_from_bytes(d[1])) for d in data if isinstance(d, tuple)]
-        for i, head in heads:
-            mid = (head.get("Message-ID") or f"{i.decode()}-{head.get('From')}").strip()
-            if mid in seen:
-                continue
-            addr = parseaddr(head.get("From") or "")[1].lower()
-            subj0 = str(make_header(decode_header(head.get("Subject") or "")))
-            bulk = bool(head.get("List-Unsubscribe")) or (head.get("Precedence") or "").lower() in ("bulk", "list", "junk")
-            if "@" not in addr or bulk or SYSTEM_SENDER.match(addr) or BOUNCE_SUBJ.search(subj0):
-                seen.append(mid)  # newsletters, bounces, system mail: never a conversation
-                continue
-            is_reply = bool(head.get("In-Reply-To") or head.get("References") or re.match(r"\s*(re|aw|sv|رد)\s*:", subj0, re.I))
-            L = _lead_for(addr, is_reply)
-            _, data = box.fetch(i, "(BODY.PEEK[])")
-            msg = _email.message_from_bytes(data[0][1])
-            subject = str(make_header(decode_header(msg.get("Subject") or "")))
-            if not L:
-                L = _lead_by_content(subject, _plain_body(msg))
-                if L:
-                    _remember_alt_email(L, addr)  # next time this address is recognised at once
-                    log(f"reply matched by content to {L['name']} from another address")
-                else:
-                    if len(_plain_body(msg)) > 40:  # a real person wrote but we could not tell which client: never lose it silently
-                        say(f"📩 رسالة من {addr} لم أستطع ربطها بعميل:\nالموضوع: {subject or '—'}\n────────\n{_plain_body(msg)[:900]}\n────────\nافتحها في Gmail، وإن كانت ردّاً على عميل فأضف إيميلها إلى صفحته.")
-                    seen.append(mid)
+        for folder in ("INBOX", '"[Gmail]/Spam"'):  # replies that Gmail filed as spam (Irbid Municipality, 2026-12-13) must not be lost
+            box.select(folder, readonly=True)
+            _, ids = box.search(None, f'(SINCE {since} NOT FROM "{me}" NOT FROM "mailer-daemon")')
+            ids = ids[0].split()[-200:]
+            heads = []
+            if ids:  # all headers in ONE round trip (the Telegram buttons wait while this runs)
+                _, data = box.fetch(b",".join(ids), "(BODY.PEEK[HEADER.FIELDS (FROM MESSAGE-ID SUBJECT IN-REPLY-TO REFERENCES LIST-UNSUBSCRIBE PRECEDENCE)])")
+                heads = [(re.match(rb"(\d+)", d[0]).group(1), _email.message_from_bytes(d[1])) for d in data if isinstance(d, tuple)]
+            for i, head in heads:
+                mid = (head.get("Message-ID") or f"{i.decode()}-{head.get('From')}").strip()
+                if mid in seen:
                     continue
-            auto = bool(msg.get("Auto-Submitted", "no").lower() != "no" or msg.get("X-Autoreply") or AUTO_SUBJ.search(subject) or AUTO_BODY.search(_plain_body(msg)[:600]))
-            try:
-                when = parsedate_to_datetime(msg.get("Date")).astimezone().isoformat()
-            except Exception:
-                when = datetime.now().astimezone().isoformat()
-            replies.append((mid, L, addr, subject, _plain_body(msg), when, auto))
+                addr = parseaddr(head.get("From") or "")[1].lower()
+                subj0 = str(make_header(decode_header(head.get("Subject") or "")))
+                bulk = bool(head.get("List-Unsubscribe")) or (head.get("Precedence") or "").lower() in ("bulk", "list", "junk")
+                if "@" not in addr or bulk or SYSTEM_SENDER.match(addr) or BOUNCE_SUBJ.search(subj0):
+                    seen.append(mid)  # newsletters, bounces, system mail: never a conversation
+                    continue
+                is_reply = bool(head.get("In-Reply-To") or head.get("References") or re.match(r"\s*(re|aw|sv|رد)\s*:", subj0, re.I))
+                L = _lead_for(addr, is_reply)
+                _, data = box.fetch(i, "(BODY.PEEK[])")
+                msg = _email.message_from_bytes(data[0][1])
+                subject = str(make_header(decode_header(msg.get("Subject") or "")))
+                if not L:
+                    L = _lead_by_content(subject, _plain_body(msg))
+                    if L:
+                        _remember_alt_email(L, addr)  # next time this address is recognised at once
+                        log(f"reply matched by content to {L['name']} from another address")
+                    else:
+                        if folder == "INBOX" and len(_plain_body(msg)) > 40:  # (spam: matched replies only) a real person wrote but we could not tell which client: never lose it silently
+                            say(f"📩 رسالة من {addr} لم أستطع ربطها بعميل:\nالموضوع: {subject or '—'}\n────────\n{_plain_body(msg)[:900]}\n────────\nافتحها في Gmail، وإن كانت ردّاً على عميل فأضف إيميلها إلى صفحته.")
+                        seen.append(mid)
+                        continue
+                auto = bool(msg.get("Auto-Submitted", "no").lower() != "no" or msg.get("X-Autoreply") or AUTO_SUBJ.search(subject) or AUTO_BODY.search(_plain_body(msg)[:600]))
+                try:
+                    when = parsedate_to_datetime(msg.get("Date")).astimezone().isoformat()
+                except Exception:
+                    when = datetime.now().astimezone().isoformat()
+                replies.append((mid, L, addr, subject, _plain_body(msg), when, auto))
     finally:
         try:
             box.logout()
