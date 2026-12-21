@@ -514,6 +514,25 @@ def check_sent():
         log(f"✉️ your own Gmail reply to {L['name']} logged")
 
 
+def answered(last_in, last_out):
+    """True when our newest sent message is newer than their newest one (ISO timestamps; None = no such message)."""
+    return bool(last_in and last_out) and datetime.fromisoformat(last_out) > datetime.fromisoformat(last_in)
+
+
+def settle_answered():
+    """A lead still flagged 'waiting for your answer' although an answer already went out (Gmail reply logged before theirs was read,
+    or a draft written afterwards: JAWA and Jordan Museum, 2026-12-21): clear the flag and drop the second reply."""
+    for L in db.get("leads", select="id,name", needs_reply="eq.true", limit="500"):
+        last = lambda direction: (db.get("lead_messages", select="created_at", lead_id=f"eq.{L['id']}", direction=f"eq.{direction}",
+                                         draft="eq.false", order="created_at.desc", limit="1") or [{}])[0].get("created_at")
+        if not answered(last("in"), last("out")):
+            continue
+        db.patch("leads", {"id": L["id"]}, {"needs_reply": False})
+        db.req("PATCH", "lead_messages", {"lead_id": f"eq.{L['id']}", "draft": "eq.true", "review": "in.(pending,write)"},
+               {"review": "rejected", "review_note": "أُلغيت: أجبتَ بنفسك"})
+        log(f"✓ {L['name']}: already answered")
+
+
 REFUSAL = re.compile(r"\b(unsubscribe|remove (me|us|our)|take (me|us) off|stop (e-?mailing|contacting|writing)|do not (contact|email|write)|don['’]?t (contact|email|write)|"
                      r"not interested|no,? thank(s| you)|we (are|['’]re) not looking|please stop)\b|"
                      r"إلغاء الاشتراك|أزيلو|احذفو|لا (نرغب|نحتاج|حاجة)|غير مهتم|لا تراسل|توقفوا عن|نعتذر عن عدم (إمكانية|القدرة|التمكن|المتابعة|المضي|التعاون|الاستمرار|المشاركة)|يؤسفنا|لن (نستطيع|نتمكن) (من )?المضي|شكرا[ًا]?،? لا(?!\w)", re.I)
@@ -1762,7 +1781,7 @@ def main():
                 last_push = time.time()
             if time.time() - last_bounce > 300:  # inbox: replies + bounces, every 5 min
                 last_bounce = time.time()
-                for fn in (check_inbox, check_sent, check_bounces, draft_opportunities):
+                for fn in (check_inbox, check_sent, settle_answered, check_bounces, draft_opportunities):
                     try:
                         fn()
                     except Exception as e:

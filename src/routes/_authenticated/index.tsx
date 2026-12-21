@@ -5,6 +5,8 @@ import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/hooks/useAuth";
 import { LeadPanel } from "@/components/LeadPanel";
 import { Approvals } from "@/components/Approvals";
+import { TodayQueue } from "@/components/TodayQueue";
+import { buildQueue } from "@/lib/todayQueue";
 import { AddLead } from "@/components/AddLead";
 import { Funnel } from "@/components/Funnel";
 import { Radar } from "@/components/Radar";
@@ -111,15 +113,16 @@ function Home() {
     .map((l) => ({ l, n: last[l.id]!.sent!, at: last[l.id]!.created_at }))
     .sort((a, b) => b.at.localeCompare(a.at)), [leads, last]);
   const sentTotal = contacted.reduce((s, c) => s + c.n, 0);
-  const todayCount = groups.reply.length + approvals.length + groups.followup.length + groups.nextStep.length + groups.closing.length;
+  const queue = buildQueue({ reply: groups.reply, closing: groups.closing, approvals, followup: groups.followup, nextStep: groups.nextStep });
   const go = (v: View) => { setView(v); setLimit(100); setQ(""); };
-  const tab = (v: View, label: string, n?: number) => (
-    <button onClick={() => go(v)} className={`px-3 py-1.5 rounded text-sm ${view === v && !found ? "bg-primary text-primary-foreground" : "border border-border"}`}>
-      {label}{n != null ? ` (${n})` : ""}
+  const nav = (v: View, label: string, n?: number, quiet = false) => (
+    <button key={v} onClick={() => { go(v); setSel(null); }}
+      className={`whitespace-nowrap rounded px-3 py-1.5 text-start text-sm ${view === v && !found ? "bg-primary text-primary-foreground" : quiet ? "text-muted-foreground hover:bg-muted" : "font-medium hover:bg-muted"}`}>
+      {label}{n ? ` (${n})` : ""}
     </button>
   );
 
-  /** "Done" on a Today item: it leaves the list (a reply answered elsewhere, a follow-up not needed). */
+  /** "Done" on a list item: it stops asking for an answer / follow-up. */
   const done = (l: Lead) => act.update(l.id, l.needs_reply ? { needs_reply: false } : { next_action_at: null })
     .then(() => toast.push(`✓ ${l.name}`), (e) => toast.push((e as Error).message, "error"));
   const row = (l: Lead, extra?: ReactNode, doneBtn = false) => (
@@ -154,29 +157,14 @@ function Home() {
 
   const main = (() => {
     if (found) return (<><h3 className="px-3 pt-3 text-sm text-muted-foreground">نتائج البحث عن «{q}» في كل البيانات ({found.length})</h3>{table(found, lastLine)}</>);
-    if (view === "today") {
-      const radarNote = radarClosing.length > 0 && (
-        <div className="m-3 rounded border border-amber-500/50 bg-amber-500/10 p-3 flex items-center justify-between gap-2 text-sm">
-          <span>🏆 {radarClosing.length} مسابقة أو منحة تُغلق خلال 14 يوماً، أقربها: {radarClosing.sort((a, b) => (daysLeft(a.deadline) ?? 99) - (daysLeft(b.deadline) ?? 99))[0].title}</span>
-          <button className={btn} onClick={() => go("opps")}>افتح الفرص</button>
-        </div>
-      );
-      return todayCount === 0 ? <>{radarNote}<p className="p-6 text-muted-foreground">✨ لا شيء ينتظرك اليوم. اذهب إلى «🎯 الجدد» لتكتب لأفضل 10.</p></> : (
-        <>
-          {radarNote}
-          {section("🔥 ردود تنتظر جوابك", groups.reply, lastLine)}
-          {approvals.length > 0 && (
-            <div className="m-3 rounded border border-amber-500/50 bg-amber-500/10 p-3 flex items-center justify-between gap-2 text-sm">
-              <span>📤 {approvals.length} مسودة بانتظار موافقتك (أو على Telegram)</span>
-              <button className={btn} onClick={() => go("approvals")}>راجعها</button>
-            </div>
-          )}
-          {section("↩️ متابعات حان موعدها", groups.followup, lastLine)}
-          {section("🤝 خطوة تالية مع من ردّوا", groups.nextStep, lastLine)}
-          {section("⚠️ فرص تُغلق خلال 7 أيام", groups.closing, signalLine, false)}
-        </>
-      );
-    }
+    if (view === "today") return (
+      <>
+        <TodayQueue items={queue} onOpen={setSel} />
+        {radarClosing.length > 0 && (
+          <button className="mx-auto mb-4 block text-xs text-muted-foreground underline" onClick={() => go("opps")}>🏆 {radarClosing.length} منحة أو مسابقة تُغلق خلال 14 يوماً</button>
+        )}
+      </>
+    );
     if (view === "opps") return (
       <>
         <h3 className="px-3 pt-4 pb-1 text-sm font-semibold">🔔 منظمات وعطاءات تحتاج تصويراً ({groups.signals.length})</h3>
@@ -235,7 +223,7 @@ function Home() {
 
   /** Conversations: one column per stage, the newest exchange first. */
   const board = (
-    <div className="flex gap-3 p-3 overflow-x-auto md:h-[calc(100vh-100px)]">
+    <div className="flex gap-3 p-3 overflow-x-auto md:h-[calc(100vh-16px)]">
       {STAGES.map(({ status, label }) => {
         const L = groups.convos.filter((l) => l.status === status)
           .sort((a, b) => (last[b.id]?.created_at ?? "").localeCompare(last[a.id]?.created_at ?? ""));
@@ -252,69 +240,67 @@ function Home() {
   );
 
   return (
-    <div dir="rtl" className="min-h-screen bg-background text-foreground">
-      <header className="flex flex-wrap items-center gap-4 border-b border-border px-4 py-2 text-sm">
-        <b>FAII Sales</b>
-        <div className="flex-1" />
-        <span title="وكيل الجهاز: يكتب ويحلّل ويرسل">{agent?.online ? "🟢 الوكيل شغّال" : "🔴 الوكيل متوقف"}</span>
-        <Link to="/settings" className="underline">الإعدادات</Link>
-        <button className="underline" onClick={() => signOut()}>خروج</button>
-      </header>
-
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-border">
-        {tab("today", "✅ اليوم", todayCount)}
-        {tab("convos", "💬 المحادثات", groups.convos.length)}
-        {tab("new", "🎯 الجدد", groups.fresh.length)}
-        {tab("opps", "🔔 الفرص", groups.signals.length + radarOpen)}
-        {tab("nas", "🎬 ناس إربد", nasLeads.length)}
-        <div className="flex-1" />
-        <input className="rounded border border-border bg-background px-2 py-1.5 text-sm w-48" placeholder="🔍 بحث في كل البيانات" value={q} onChange={(e) => setQ(e.target.value)} />
-        {tab("stats", "📊 القياس")}
-        <details className="relative">
-          <summary className={`${btn} cursor-pointer list-none`}>⋯ أدوات</summary>
-          <div className="absolute left-0 z-10 mt-1 flex w-64 flex-col gap-2 rounded border border-border bg-background p-2 shadow">
-            <AddLead onAdded={(name) => setQ(name)} />
-            <button className={btn} onClick={() => fileRef.current?.click()}>⬆️ استيراد من الجامع</button>
-          </div>
-        </details>
+    <div dir="rtl" className="min-h-screen bg-background text-foreground md:flex">
+      <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-border p-2 md:h-screen md:w-48 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
+        <b className="hidden px-3 pb-2 md:block">FAII Sales</b>
+        {nav("today", "✅ اليوم", queue.length)}
+        {nav("convos", "💬 المحادثات")}
+        <input className="min-w-32 rounded border border-border bg-background px-2 py-1.5 text-sm" placeholder="🔍 بحث" value={q} onChange={(e) => setQ(e.target.value)} />
+        <span className="hidden px-3 pt-4 text-xs text-muted-foreground md:block">وقت الفراغ</span>
+        {nav("approvals", "📤 كل المسودات", approvals.length, true)}
+        {nav("new", "🎯 جهات جديدة", undefined, true)}
+        {nav("opps", "🔔 الفرص", undefined, true)}
+        {nav("nas", "🎬 ناس إربد", undefined, true)}
+        {nav("stats", "📊 الأرقام", undefined, true)}
+        <Link to="/settings" className="whitespace-nowrap rounded px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted">⚙️ الإعدادات</Link>
+        <div className="flex gap-2 md:mt-auto md:flex-col">
+          <AddLead onAdded={(name) => setQ(name)} />
+          <button className={`${btn} whitespace-nowrap`} onClick={() => fileRef.current?.click()}>⬆️ استيراد</button>
+          <span className="whitespace-nowrap px-3 py-1 text-xs" title="وكيل الجهاز: يكتب ويحلّل ويرسل">{agent?.online ? "🟢 الوكيل شغّال" : "🔴 الوكيل متوقف"}</span>
+          <button className="px-3 text-start text-xs underline" onClick={() => signOut()}>خروج</button>
+        </div>
         <input ref={fileRef} type="file" accept=".json" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
-      </div>
+      </nav>
 
-      <details className="mx-4 my-2 w-fit max-w-full rounded border border-border text-xs">
-        <summary className="cursor-pointer px-2 py-1">📇 تواصلنا مع {contacted.length} جهة · {sentTotal} رسالة مُرسلة</summary>
-        <ol className="max-h-48 overflow-auto px-6 py-1 list-decimal">
-          {contacted.map(({ l, n }) => (
-            <li key={l.id}><button className="hover:underline" onClick={() => setSel(l.id)}>{l.name}</button> <span className="text-muted-foreground">({n})</span></li>
-          ))}
-        </ol>
-      </details>
+      <div className="min-w-0 flex-1">
+      {agent && !agent.online && (
+        <div className="border-b border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-600">⚠️ الوكيل متوقف: لا إرسال ولا استقبال. شغّل tools/agent/run.bat على الكمبيوتر.</div>
+      )}
 
       {view === "stats" && !found ? (
         <>
           <p className="px-4 pt-3 text-sm text-muted-foreground">تواصلنا مع {stats.contacted} · ردّ {stats.replied} · صفقات {won.length} ({stats.revenue} د.أ) · قيد التفاوض {stats.pipeline} د.أ</p>
           <Funnel leads={leads} /><ReplyLessons />
+          <details className="mx-4 my-2 w-fit max-w-full rounded border border-border text-xs">
+            <summary className="cursor-pointer px-2 py-1">📇 تواصلنا مع {contacted.length} جهة · {sentTotal} رسالة مُرسلة</summary>
+            <ol className="max-h-48 overflow-auto px-6 py-1 list-decimal">
+              {contacted.map(({ l, n }) => (
+                <li key={l.id}><button className="hover:underline" onClick={() => setSel(l.id)}>{l.name}</button> <span className="text-muted-foreground">({n})</span></li>
+              ))}
+            </ol>
+          </details>
         </>
       )
       : view === "approvals" && !found ? (
         <>
-          <button className="m-3 underline text-sm" onClick={() => go("today")}>→ رجوع إلى اليوم</button>
           <Approvals items={approvals} onOpen={(id) => { setSel(id); go("convos"); }} />
         </>
       ) : (
         <div className={`grid ${sel ? "md:grid-cols-[1fr_520px]" : ""}`}>
-          <div className="overflow-auto md:h-[calc(100vh-100px)]">
+          <div className="overflow-auto md:h-screen">
             {isLoading && <p className="p-4 text-muted-foreground">...</p>}
             {error && <p className="p-4 text-red-600">خطأ في قراءة البيانات: {(error as Error).message}</p>}
             {view === "convos" && !found ? board : main}
           </div>
           {sel && (
-            <aside className="border-r border-border md:h-[calc(100vh-100px)] overflow-auto">
+            <aside className="border-r border-border md:h-screen overflow-auto">
               <button className="m-2 text-xs underline" onClick={() => setSel(null)}>✕ إغلاق</button>
               <LeadPanel key={sel} id={sel} onDeleted={() => setSel(null)} />
             </aside>
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

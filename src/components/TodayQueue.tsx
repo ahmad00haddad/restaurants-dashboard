@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+import { useLead, useLeadActions } from "@/hooks/useLeads";
+import { useToast } from "@/hooks/useToast";
+import { KIND_LABEL } from "@/lib/leads";
+import type { QueueItem, QueueType } from "@/lib/todayQueue";
+
+const LABEL: Record<QueueType, string> = {
+  reply: "💬 ردّ ينتظر جوابك",
+  closing: "⚠️ فرصة تُغلق قريباً",
+  draft: "📤 رسالة تنتظر موافقتك",
+  followup: "↩️ متابعة حان موعدها",
+  next: "🤝 خطوة تالية",
+};
+const day = (plus = 0) => new Date(Date.now() + plus * 864e5).toLocaleDateString("en-CA");
+const laterKey = () => `faii-later-${day()}`;
+const readLater = (): string[] => {
+  try { return JSON.parse(localStorage.getItem(laterKey()) ?? "[]"); } catch { return []; }
+};
+
+export function TodayQueue({ items, onOpen }: { items: QueueItem[]; onOpen: (leadId: string) => void }) {
+  const [later, setLater] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => setLater(readLater()), []);
+  const act = useLeadActions();
+  const toast = useToast();
+  const open = items.filter((i) => !later.includes(i.key));
+  const hero = open.find((i) => i.key === picked) ?? open[0];
+
+  const postpone = (i: QueueItem) => {
+    if (i.type === "followup" || i.type === "next") {
+      act.update(i.lead.id, { next_action_at: day(1) }).catch((e) => toast.push((e as Error).message, "error"));
+    }
+    const next = [...readLater(), i.key];
+    localStorage.setItem(laterKey(), JSON.stringify(next));
+    setLater(next);
+  };
+
+  if (!hero) return <p className="p-10 text-center text-muted-foreground">✨ لا شيء ينتظرك الآن.</p>;
+  return (
+    <div className="mx-auto w-full max-w-2xl p-4 space-y-3">
+      <Hero key={hero.key} item={hero} onOpen={onOpen} onLater={() => postpone(hero)} />
+      {open.length > 1 && (
+        <div className="rounded-xl border border-border divide-y divide-border">
+          {open.filter((i) => i.key !== hero.key).slice(0, 40).map((i) => (
+            <button key={i.key} onClick={() => setPicked(i.key)} className="flex w-full items-center justify-between gap-3 p-3 text-start text-sm hover:bg-muted">
+              <span className="font-medium">{i.lead.name}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{LABEL[i.type]}</span>
+            </button>
+          ))}
+          {open.length > 41 && <p className="p-2 text-center text-xs text-muted-foreground">و{open.length - 41} غيرها، تظهر كلما أنهيت</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Hero({ item, onOpen, onLater }: { item: QueueItem; onOpen: (id: string) => void; onLater: () => void }) {
+  const { lead, draft, type } = item;
+  const act = useLeadActions();
+  const toast = useToast();
+  const { data } = useLead(type === "reply" ? lead.id : null);
+  const theirs = data?.msgs.filter((m) => m.direction === "in").at(-1)?.body;
+  // Typed text survives the 20s refresh: the draft is copied once, when this card opens (the card is keyed by item).
+  const [body, setBody] = useState(draft?.body ?? "");
+  const [subject, setSubject] = useState(draft?.subject ?? "");
+  const decide = (review: "approved" | "rejected") =>
+    act.review(draft!.id, review, body, subject || null)
+      .then(() => toast.push(review === "approved" ? "✅ تمت الموافقة، يرسلها الوكيل" : "❌ رُفضت"), (e) => toast.push((e as Error).message, "error"));
+  return (
+    <div className="rounded-xl border-2 border-primary p-4 space-y-3">
+      <div className="text-xs text-muted-foreground">{LABEL[type]}</div>
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="text-lg font-semibold">{lead.name}</h2>
+        <span className="text-xs text-muted-foreground">{KIND_LABEL[lead.kind]}{lead.city ? ` · ${lead.city}` : ""}</span>
+      </div>
+      {theirs && <p className="max-h-32 overflow-auto whitespace-pre-wrap rounded bg-muted p-2 text-sm">{theirs}</p>}
+      {lead.signal && type === "closing" && <p className="text-sm text-amber-600">{lead.signal} — {lead.signal_until}</p>}
+      {draft && (
+        <>
+          <div className="text-xs text-muted-foreground" dir="ltr">{lead.email}</div>
+          <input className="w-full rounded border border-border bg-background px-2 py-1.5 text-sm" value={subject} onChange={(e) => setSubject(e.target.value)} />
+          <textarea className="w-full rounded border border-border bg-background px-2 py-1.5 text-sm" rows={10} value={body} onChange={(e) => setBody(e.target.value)} />
+        </>
+      )}
+      <div className="flex flex-wrap gap-2 text-sm">
+        {draft && <button className="rounded bg-primary px-4 py-2 text-primary-foreground" onClick={() => decide("approved")}>✅ وافق وأرسل</button>}
+        <button className={draft ? "rounded border border-border px-3 py-2" : "rounded bg-primary px-4 py-2 text-primary-foreground"} onClick={() => onOpen(lead.id)}>افتح المحادثة</button>
+        <button className="rounded border border-border px-3 py-2" onClick={onLater}>لاحقاً</button>
+        {draft && <button className="ms-auto text-xs underline text-muted-foreground" onClick={() => decide("rejected")}>ارفض المسودة</button>}
+      </div>
+    </div>
+  );
+}
