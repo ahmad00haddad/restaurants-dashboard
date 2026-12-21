@@ -159,7 +159,7 @@ function Home() {
     if (found) return (<><h3 className="px-3 pt-3 text-sm text-muted-foreground">نتائج البحث عن «{q}» في كل البيانات ({found.length})</h3>{table(found, lastLine)}</>);
     if (view === "today") return (
       <>
-        <TodayQueue items={queue} onOpen={setSel} />
+        <TodayQueue items={queue} onOpen={setSel} onDone={done} />
         {radarClosing.length > 0 && (
           <button className="mx-auto mb-4 block text-xs text-muted-foreground underline" onClick={() => go("opps")}>🏆 {radarClosing.length} منحة أو مسابقة تُغلق خلال 14 يوماً</button>
         )}
@@ -243,7 +243,7 @@ function Home() {
     <div dir="rtl" className="min-h-screen bg-background text-foreground md:flex">
       <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-border p-2 md:h-screen md:w-48 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
         <b className="hidden px-3 pb-2 md:block">FAII Sales</b>
-        {nav("today", "✅ اليوم", queue.length)}
+        {nav("today", "✅ اليوم", queue.filter((i) => i.type !== "followup" && i.type !== "next").length)}
         {nav("convos", "💬 المحادثات")}
         <input className="min-w-32 rounded border border-border bg-background px-2 py-1.5 text-sm" placeholder="🔍 بحث" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="hidden px-3 pt-4 text-xs text-muted-foreground md:block">وقت الفراغ</span>

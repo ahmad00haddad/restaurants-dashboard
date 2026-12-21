@@ -15,7 +15,9 @@ export function buildQueue(i: { reply: Lead[]; closing: Lead[]; approvals: Appro
     seen.add(lead.id);
     out.push({ key: `${type}:${lead.id}`, type, lead, draft: draftOf.get(lead.id) });
   };
-  i.reply.forEach((l) => add("reply", l));
+  // An approved answer is on its way: the lead still says needs_reply until the agent sends it.
+  const answering = new Set(i.approvals.filter((a) => a.review === "approved").map((a) => a.lead_id));
+  i.reply.forEach((l) => { if (!answering.has(l.id)) add("reply", l); });
   i.closing.forEach((l) => add("closing", l));
   pending.forEach((a) => add("draft", a.leads));
   i.followup.forEach((l) => add("followup", l));
