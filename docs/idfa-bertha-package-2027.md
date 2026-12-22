@@ -3,8 +3,9 @@
 الموعد 10 شباط 2027 (23:59 بتوقيتك). حتى 7,500 يورو (حوالي 6,150 دينار). التقديم من حسابك في MyIDFA: https://professionals.idfa.nl/myidfa/submissions/
 
 ## الناقص قبل التقديم
-1. 2–3 أشخاص حقيقيين من إربد، موافقين على التصوير. مكانهم `[Person 1]` إلخ. **لا يُقدَّم بدونهم.**
-2. مقطع أصلي 3–10 دقائق من هذا المشروع، بترجمة إنجليزية. رابط بدون تسجيل دخول ولا تنزيل، يبقى 3 أشهر بعد الموعد. اللقطات القديمة لا تحل محله.
+1. اختر 2–3 أشخاص **ممن صورتهم في ناس إربد** ويقبلون أن تعود إليهم. مكانهم `[Person 1]` إلخ.
+2. مقطع 3–10 دقائق من لقطاتك الموجودة لهؤلاء الأشخاص (الخام، لا حلقات منشورة ملصوقة)، بترجمة إنجليزية. تصوير جديد فقط إذا نقصت المادة. رابط بدون تسجيل دخول ولا تنزيل، يبقى 3 أشهر بعد الموعد.
+   - المشروع **فيلم واحد** عنهم؛ المسلسلات الوثائقية غير مؤهلة، فلا يُقدَّم على أنه حلقات ناس إربد.
 3. عمل سابق من إخراجك: "ناس إربد" https://youtu.be/KYhOjJrzCkI. أكّد أنك المخرج، وأضف ترجمة إنجليزية.
 4. راجع النصوص وصغها بصوتك. الأفكار هنا مقترحة وليست كلامك.
 5. القائمة الرسمية لا تذكر ميزانية. حقول الاستمارة خلف تسجيل الدخول؛ جدول تقديري بالأسفل للاحتياط.
@@ -69,8 +70,8 @@ Selected work and recognition:
 No producer is attached at this stage. The director applies as temporary producer. He runs Faii House, a team of young freelancers in Jordan, and has organised shoots for commissioned work. During development he will look for a producer based in Jordan.
 
 ## Project stage and timeline (max 200)
-Stage: early development. [Keep only once true:] A short sequence has been filmed for this application.
-- January 2027: first visits and the sequence
+Stage: early development. The sequence submitted here comes from material I filmed with them for Nas Irbid.
+- January 2027: return visits and editing the sequence
 - May 2027: start of the development period, after selection
 - May to August 2027: research and repeated filming with the participants
 - September to October 2027: review of material, longer edited sequence, written treatment
@@ -98,9 +99,7 @@ Stage: early development. [Keep only once true:] A short sequence has been filme
 
 ---
 
-## خطة تصوير المقطع (كانون الثاني)
-- **من 1 إلى 7:** اختيار الأشخاص، زيارة بلا كاميرا، أخذ الموافقة.
-- **من 8 إلى 18:** يومان لكل شخص، صباحاً وعند الإغلاق.
-- **من 19 إلى 31:** مونتاج 4–6 دقائق، تلوين، ترجمة إنجليزية، رفع.
-- **لقطات أساسية:** رفع الغلق من الشارع؛ ترتيب الأدوات بلقطة ثابتة طويلة؛ اليدان أثناء العمل؛ الحديث مع زبون بلا تدخل؛ سؤال واحد والشخص يعمل؛ الشارع من داخل المحل؛ الإغلاق.
-- **الصوت:** ميكروفون على الشخص، ودقيقة من صوت المكان.
+## خطة المقطع (من المادة الموجودة)
+1. اختر الأشخاص واسألهم إن كانوا يقبلون العودة لفيلم طويل.
+2. اجمع خامهم: العمل باليدين، المحل والشارع، حديثهم وهم يشتغلون.
+3. ركّب 4–6 دقائق بلا موسيقى غالبة ولا إيقاع حلقة قصيرة، ثم ترجمة إنجليزية ورفع.
