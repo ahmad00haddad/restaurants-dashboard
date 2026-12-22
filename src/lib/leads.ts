@@ -78,7 +78,7 @@ export interface Lead {
 
 /** Facts the Nas Irbid writer may use for one sponsor (profile.nas); it never adds others. */
 export interface NasFacts { who: string; love: string; episode: string; ask: string; greeting: string }
-export const NAS_SITE = "https://nas-irbid.lovable.app";
+export const NAS_SITE = "https://nas-irbid.com";
 export const NAS_ASK_LABEL: Record<string, string> = {
   season: "رعاية الموسم", episode: "رعاية حلقة", episode_or_season: "حلقة أو موسم", meeting: "لقاء تعريفي", support: "دعم لوجستي", partnership: "شراكة محتوى",
 };

@@ -680,7 +680,7 @@ def send_email(to, subject, body, cc=None, rush=False):
     if to.lower() in STATE.get("bounces", {}):
         raise RuntimeError(f"هذا الإيميل ارتدّ سابقاً: {to}")
     msg = build_mime(body)
-    if "nas-irbid.lovable.app" in body:  # Nas Irbid sponsor mail carries the media kit (the text says it is attached): never send it without
+    if "nas-irbid.com" in body or "nas-irbid.lovable.app" in body:  # old address: drafts saved before 2026-12-22. Nas Irbid sponsor mail carries the media kit (the text says it is attached): never send it without
         kit = Path(__file__).parent / "NasIrbid_MediaKit.pdf"
         if not kit.exists():
             raise RuntimeError("ملف NasIrbid_MediaKit.pdf غير موجود في tools/agent — لن تُرسل رسالة تقول إنه مرفق")
@@ -765,7 +765,7 @@ _allowed = {"t": 0, "urls": set()}
 
 
 # The example works the templates link to, plus the portfolio: always allowed, whatever agent.env says (it only ADDS links).
-BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.lovable.app,behance.net/ahmad00haddad,behance.com/ahmad00haddad,"
+BUILTIN_LINKS = ("ahmadhaddad.lovable.app,nas-irbid.com,nas-irbid.lovable.app,behance.net/ahmad00haddad,behance.com/ahmad00haddad,"
                  "behance.net/gallery/243985595/_,behance.net/gallery/243985595,"
                  "behance.net/gallery/233502359/arafa,behance.net/gallery/215468403/khanzaid-,"
                  "behance.net/gallery/249893537/astrolabe-coffee-house,behance.net/gallery/206884241/em-sherif-cafe-amman,"
@@ -969,7 +969,7 @@ def card(m):
 
 
 WORKS_FILE = Path(__file__).with_name("works.json")
-SITE_URLS = ("ahmadhaddad.lovable.app", "faiihouse.lovable.app", "behance.net/ahmad00haddad", "behance.com/ahmad00haddad", "nas-irbid.lovable.app")
+SITE_URLS = ("ahmadhaddad.lovable.app", "faiihouse.lovable.app", "behance.net/ahmad00haddad", "behance.com/ahmad00haddad", "nas-irbid.com", "nas-irbid.lovable.app")
 URL_RX = re.compile(r"https?://[^\s<>\"()\[\]]+")
 
 

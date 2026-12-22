@@ -7,7 +7,7 @@ The model only writes the two sentences that must be personal: the HOOK (why Ahm
 """
 import re
 
-SITE = "https://nas-irbid.lovable.app"
+SITE = "https://nas-irbid.com"
 PHONE = "0799256345"
 CLOSE = "وكل التوفيق لكم، وسامحونا على الإزعاج."  # Ahmad's closing line (he cut the first sentence in his own edits, 2026-10-24)
 WORKS = "رابط اعمالي : https://ahmadhaddad.lovable.app/"  # his signature link; replaced the «صانع ناس إربد» line in every draft he edited

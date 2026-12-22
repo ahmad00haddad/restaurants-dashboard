@@ -1412,7 +1412,7 @@ FREE_ANSWER = ("تحية طيبة وبعد،\n\n"
 
 
 # ---------------- «ناس إربد»: sponsors of the documentary (own voice, own checks) ----------------
-NAS_SITE = "https://nas-irbid.lovable.app"
+NAS_SITE = "https://nas-irbid.com"
 NAS_PHONE = "0799256345"
 NAS_CLOSE = "يسعدني الحديث متى ما ناسبكم. وكل التوفيق لكم، وسامحونا على الإزعاج."  # Ahmad's own closing line, fixed (2026-10-24)
 NAS_SYSTEM = """You are Ahmad Haddad, a young filmmaker from Irbid and maker of the documentary «ناس إربد», writing a personal email to ONE person from Irbid, to ask him to support the programme.
