@@ -3,7 +3,7 @@
 الموعد 10 شباط 2027 (23:59 بتوقيتك). حتى 7,500 يورو (حوالي 6,150 دينار). التقديم من حسابك في MyIDFA: https://professionals.idfa.nl/myidfa/submissions/
 
 ## الناقص قبل التقديم
-1. اختر 2–3 أشخاص **ممن صورتهم في ناس إربد** ويقبلون أن تعود إليهم. مكانهم `[Person 1]` إلخ.
+1. الأشخاص (اختيارك): مخبز سركيس، العطار دركل، قدري. **تأكد أنهم ما زالوا يعملون ويقبلون العودة** قبل الإرسال.
 2. مقطع 3–10 دقائق من لقطاتك الموجودة لهؤلاء الأشخاص (الخام، لا حلقات منشورة ملصوقة)، بترجمة إنجليزية. تصوير جديد فقط إذا نقصت المادة. رابط بدون تسجيل دخول ولا تنزيل، يبقى 3 أشهر بعد الموعد.
    - المشروع **فيلم واحد** عنهم؛ المسلسلات الوثائقية غير مؤهلة، فلا يُقدَّم على أنه حلقات ناس إربد.
 3. عمل سابق من إخراجك: "ناس إربد" https://youtu.be/KYhOjJrzCkI. أكّد أنك المخرج، وأضف ترجمة إنجليزية.
@@ -26,16 +26,18 @@ In Irbid, a fast-growing city in northern Jordan, a few people keep old work goi
 ## Synopsis (max 400)
 Irbid has grown quickly within one lifetime. New streets and new shopfronts arrive every year. Between them, some people carry on doing what they have long done.
 
-What Stays Open follows [Person 1: name, work, place] and [Person 2: name, work, place] across the working day. The shutter goes up. Tools are laid out in the same order. Customers, neighbours and relatives pass through, and some stay to talk. Outside, the city keeps changing.
+What Stays Open follows three places in Irbid across the working day: the Sarkis bakery, the Darkal herbalist shop, and Qadri, a maker of tamarind drink. The shutter goes up. Tools are laid out in the same order. Customers, neighbours and relatives pass through, and some stay to talk. Outside, the city keeps changing.
 
-The film is not an inventory of disappearing trades and it does not mourn them. It looks closely at a daily decision: to keep a small door open. That decision involves money, family, habit, pride and company, and it is different for each person. [One or two sentences on what is at stake this year for each of them, only once it is known.]
+The film is not an inventory of disappearing trades and it does not mourn them. It looks closely at a daily decision: to keep a small door open. That decision involves money, family, habit, pride and company, and it is different for each person.
 
 The camera returns to the same places at the same hours. Over time the visits stop being events, and what remains is work, waiting and conversation. The film is built from those hours, without narration, in the voices of the people in it.
 
 ## Project description (max 1,500)
 **Story structure.** The film is organised around the length of a working day and the passing of months. Each section begins with an opening and moves towards a closing, while the changes on the street accumulate from one section to the next. The structure does not depend on a dramatic event. It depends on small differences that only become visible on return: a neighbour's shop that has changed hands, a new sign, a chair that is now empty.
 
-**Characters.** [Person 1: who they are, what they do, how long, what I have seen of them, what they agreed to.] [Person 2: the same.] [Person 3, optional: the same.] I am looking for people who do their work in a place others can walk into, so that the street is part of the portrait.
+**Characters.** Sarkis bakery, in the city centre, has been baking for more than half a century; for many in Irbid its smell still brings back school days and brown paper bags. The Darkal herbalist shop on Al-Hashimi Street opened in 1932 and has passed through three generations; behind its counter is a living memory of the old quarters of the city. Qadri is ninety-one and has made real tamarind drink, without artificial flavouring, for more than seventy years. He speaks about travel in the sixties, about his marriage, and about the friends of a lifetime. I have filmed all of them for my series Nas Irbid.
+
+**Other stories of the same kind.** These three are not exceptions. The city holds more stories with the same strength, several of which I have already filmed: Al-Kamal café, open since 1941; Al-Shabbar, whose owner has kept an antiques and heritage shop with its old coffee mills and farming tools since 1967; and Al-Zaraini, a small book kiosk on University Street where generations of readers bought their first novel. They show the depth of the subject, and they can enter the film as brief visits or take a larger place if the research leads there.
 
 **Themes.** Patience, continuity, and what a city keeps without deciding to. I am also interested in who will or will not take the work over, and I will let that question come from the people themselves rather than from me.
 
@@ -100,6 +102,6 @@ Stage: early development. The sequence submitted here comes from material I film
 ---
 
 ## خطة المقطع (من المادة الموجودة)
-1. اختر الأشخاص واسألهم إن كانوا يقبلون العودة لفيلم طويل.
+1. اسأل سركيس ودركل وقدري إن كانوا يقبلون العودة لفيلم أطول.
 2. اجمع خامهم: العمل باليدين، المحل والشارع، حديثهم وهم يشتغلون.
 3. ركّب 4–6 دقائق بلا موسيقى غالبة ولا إيقاع حلقة قصيرة، ثم ترجمة إنجليزية ورفع.
