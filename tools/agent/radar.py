@@ -25,35 +25,23 @@ QUERIES = [
     # international photography
     ("photo", "international", "photography competition open for entries {y} deadline"),
     ("photo", "international", "photography awards call for entries {y} professional photographers"),
-    ("photo", "international", "documentary photography grant open call {y} deadline"),
     ("photo", "international", "photojournalism award submissions open {y}"),
     # international film / cinematography
-    ("film", "international", "short film festival call for entries {y} submission deadline"),
-    ("film", "international", "documentary film festival open call submissions {y}"),
     ("film", "international", "cinematography award competition {y} submissions open"),
-    ("film", "international", "film fund grant open call filmmakers {y} deadline"),
-    ("film", "international", "commercial advertising film awards entries open {y}"),
     ("both", "international", "emerging filmmakers fellowship programme applications open {y}"),
     ("both", "international", "artist residency photography film application deadline {y}"),
     # regional (Arab world / MENA)
-    ("film", "regional", "Arab filmmakers grant open call {y} deadline"),
-    ("film", "regional", "MENA short film festival call for entries {y}"),
     ("both", "regional", "Middle East photography award open for submissions {y}"),
-    ("both", "regional", "AFAC OR Doha Film Institute OR Red Sea Fund open call {y}"),
     ("film", "regional", "مسابقة أفلام قصيرة التقديم مفتوح {y} الوطن العربي"),
     ("photo", "regional", "مسابقة تصوير فوتوغرافي عربية التقديم حتى {y}"),
     # Jordan
     ("both", "local", "Jordan photography competition {y}"),
-    ("film", "local", "Jordan film competition OR festival call for entries {y}"),
-    ("film", "local", "Royal Film Commission Jordan open call grant {y}"),
     ("both", "local", "مسابقة تصوير الأردن {y}"),
-    ("film", "local", "مسابقة أفلام الأردن الهيئة الملكية للأفلام {y}"),
     ("both", "local", "Jordan youth media award photography video {y} application"),
     # Japan: Ahmad's goal is to travel there to shoot, so free residencies, grants, festivals and commissions in Japan get their own searches
     ("both", "international", "artist residency Japan open call {y} photography film airfare covered"),
     ("both", "international", "Japan residency fully funded international artists travel stipend {y}"),
     ("both", "international", "AIR Japan open call {y} filmmaker photographer accommodation travel expenses"),
-    ("film", "international", "Japan film festival call for entries {y} no submission fee"),
     ("film", "international", "Japan documentary pitch OR co-production forum call for projects {y}"),
     ("photo", "international", "Japan international photo contest free entry {y}"),
     ("both", "international", "Japan Foundation OR Japanese embassy program artists filmmakers Middle East {y}"),
@@ -276,6 +264,95 @@ def scan(db, model, log=print, limit_queries=None):
     new = db.req("POST", "opportunities", {"on_conflict": "url"}, rows, prefer="resolution=ignore-duplicates,return=representation") or []
     log(f"radar: {len(found)} candidates, {len(new)} new")
     return new
+
+
+# ---------------- Paid project work (/jobs) ----------------
+# Commissions, crew calls and freelancer registration pages for a DOP / director / photographer: Gulf first, then NGOs and documentaries.
+WORK_QUERIES = [
+    ("regional", "freelance crew registration page film production company Riyadh OR Jeddah director of photography"),
+    ("regional", "join our freelance roster production company Dubai OR Abu Dhabi cinematographer videographer"),
+    ("regional", "film production company Doha Qatar freelancers register crew cameraman"),
+    ("regional", "production company Kuwait OR Bahrain OR Oman freelance videographer photographer join our network"),
+    ("regional", "looking for freelance DOP OR cinematographer shoot Saudi Arabia {m}"),
+    ("regional", "looking for freelance videographer OR DOP shoot Dubai OR Abu Dhabi {m}"),
+    ("regional", "looking for freelance cameraman OR filmmaker Doha OR Kuwait OR Muscat OR Manama {m}"),
+    ("regional", "مطلوب مدير تصوير فريلانسر مشروع الرياض أو جدة {y}"),
+    ("regional", "مطلوب مصور فيديو فريلانس مشروع دبي أو الدوحة أو الكويت {y}"),
+    ("regional", "سجل معنا مصورين مستقلين شركة إنتاج أفلام الخليج انضم إلى طاقم التصوير"),
+    ("regional", "consultancy documentary film video production NGO Middle East terms of reference {m}"),
+    ("local", "consultancy videographer photographer NGO Jordan terms of reference {m}"),
+    ("international", "call for local filmmakers network Middle East freelance documentary camera assignments"),
+    ("international", "documentary production seeking cinematographer Middle East paid {m}"),
+]
+WORK_SYSTEM = """You read web search snippets for a freelance director of photography / director / photographer who lives in Jordan, travels for projects,
+and has no registered company. Keep ONLY: (a) "project": a paid freelance project, commission, consultancy or tender for filming, directing or photography that
+is open now; (b) "crew": a company page that invites freelance film / photo crew to register or send their work.
+Return JSON only: {"items":[{"index":<snippet number>,"kind":"project|crew","title":"","organizer":"","place":"country or city","pay":"","deadline":"YYYY-MM-DD or null",
+"eligibility":"one short line, include any residence, visa, nationality, gender or company-licence condition","evidence":"a short EXACT quote from the snippet that shows
+the invitation or the call"}]}
+Skip: full-time or part-time staff jobs, internships, unpaid work, competitions, festivals, grants, courses, freelancers advertising themselves, companies that only sell
+their services, and lists or directories of companies. "organizer" must be named in the snippet. Never guess."""
+STAFF = re.compile(r"full.?time|permanent|monthly salary|annual leave|intern\b|internship|volunteer|unpaid|دوام كامل|راتب شهري|متطوع", re.I)
+INVITES = re.compile(r"freelanc|crew|roster|network|talent|join|register|apply|send|hiring|looking for|wanted|consultan|tender|proposal|quotation|request|فريلانس|مستقل|سجل|انضم|مطلوب|عطاء|استشار|أرسل|قدم", re.I)
+LOCAL_ONLY = re.compile(r"\b(based in|resident|residing|must be in|valid visa|work permit|own visa|nationals? only)\b|مقيم|إقامة", re.I)
+GULF = re.compile(r"\.(?:sa|ae|qa|com\.kw|com\.om|com\.bh)(?:/|$)|saudi|riyadh|jeddah|ksa|uae|emirates|dubai|abu dhabi|sharjah|qatar|doha|kuwait|oman|muscat|bahrain|manama|السعودية|الرياض|جدة|الإمارات|دبي|قطر|الدوحة|الكويت|عمان|البحرين", re.I)
+
+
+def work_items(raw, chunks, scope, today=None):
+    """Code decides what the model may keep: quote and organiser must be in the text, no staff jobs, no old undated project calls."""
+    today, out = today or date.today(), []
+    flat = lambda s: re.sub(r"\W+", " ", str(s or "")).strip().lower()
+    for x in raw or []:
+        try:
+            i = int(x.get("index"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if not 0 <= i < len(chunks):
+            continue
+        url, body = chunks[i]
+        title, org, quote, crew = str(x.get("title") or "").strip(), str(x.get("organizer") or "").strip(), str(x.get("evidence") or "").strip(), x.get("kind") == "crew"
+        if x.get("kind") not in ("project", "crew") or not url or len(title) < 4 or len(org) < 2 or len(quote) < 12:
+            continue
+        if flat(quote) not in flat(body) or flat(org) not in flat(body + " " + url) or not INVITES.search(quote):
+            continue
+        if STAFF.search(f"{title} {quote} {x.get('eligibility') or ''}"):
+            continue
+        dl = _parse_date(x.get("deadline"))
+        if dl and dl < today:
+            continue
+        pub = _parse_date((re.search(r"(?m)^Published: (\S+)", body) or [None, ""])[1])
+        if not crew and not dl and not (pub and (today - pub).days <= 45):
+            continue  # a project call with no closing date must at least be recent
+        place, elig = str(x.get("place") or "")[:60], str(x.get("eligibility") or "")[:160]
+        fit = 60 + (15 if GULF.search(f"{place} {title} {url}") else 0) + (10 if not crew else 5) - (20 if LOCAL_ONLY.search(f"{elig} {quote}") else 0)
+        out.append({"title": title[:200], "organizer": org[:120], "kind": "crew" if crew else "job", "field": "both", "scope": scope, "url": url,
+                    "deadline": dl.isoformat() if dl else None, "prize": str(x.get("pay") or "")[:160] or None, "eligibility": elig or None,
+                    "description": place or None, "evidence": quote[:300], "fit": fit, "source": "work", "last_checked": today.isoformat()})
+    return out
+
+
+def scan_work(model, log=print):
+    """Search for paid project calls and crew registration pages. Returns (rows, searches that failed)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(job):
+        scope, q = job
+        try:
+            chunks = _chunks(local_ai._search(q.format(y=Y, m=date.today().strftime("%B %Y")), n=8))[:8]
+            if not chunks:
+                return []
+            snippets = "\n\n".join(f"[{i}] {c[1]}" for i, c in enumerate(chunks))
+            out = local_ai.chat(model, WORK_SYSTEM, f"Today is {date.today().isoformat()}.\n\nSNIPPETS:\n{snippets}")
+            return work_items(out.get("items"), chunks, scope)
+        except Exception as e:
+            log("work search failed:", q[:50], type(e).__name__, str(e)[:80])
+            return None
+    with ThreadPoolExecutor(3) as pool:
+        res = list(pool.map(one, WORK_QUERIES))
+    rows = {}
+    for it in (x for r in res if r for x in r):
+        rows.setdefault(it["url"], it)
+    return sorted(rows.values(), key=lambda r: -r["fit"]), sum(r is None for r in res)
 
 
 def _page_text(url):

@@ -1,6 +1,8 @@
 // Competitions, festivals, grants, fellowships, open calls and jobs found by the radar (tools/agent/radar.py) or added by hand.
 
-export type OppKind = "competition" | "festival" | "grant" | "fellowship" | "residency" | "open_call" | "tender" | "job";
+export type OppKind = "competition" | "festival" | "grant" | "fellowship" | "residency" | "open_call" | "tender" | "job" | "crew";
+/** Paid project work and freelancer registration pages: what the radar shows first. */
+export const WORK_KINDS: OppKind[] = ["tender", "job", "crew"];
 export type OppStatus = "new" | "saved" | "applying" | "submitted" | "won" | "skip";
 
 export interface Opportunity {
@@ -27,7 +29,7 @@ export interface Opportunity {
 
 export const OPP_KIND_LABEL: Record<OppKind, string> = {
   competition: "مسابقة", festival: "مهرجان", grant: "منحة / تمويل", fellowship: "زمالة", residency: "إقامة فنية",
-  open_call: "دعوة مفتوحة", tender: "مناقصة", job: "وظيفة / عمل",
+  open_call: "دعوة مفتوحة", tender: "مناقصة", job: "مشروع / عمل", crew: "سجّل كفريلانسر",
 };
 export const OPP_STATUS_LABEL: Record<OppStatus, string> = {
   new: "جديد", saved: "محفوظ", applying: "أقدّم عليه", submitted: "قدّمت", won: "فزت", skip: "تجاهل",

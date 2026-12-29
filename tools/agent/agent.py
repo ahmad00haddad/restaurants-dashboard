@@ -1192,6 +1192,8 @@ def hold_capped(mid, e):
 def send_site_approved():
     """The sending queue (approved on Telegram or the site). Urgent ones and WhatsApp/Instagram go at once. Other emails go ONE
     at a time, 8–20 random minutes apart, in working hours only: a burst of identical-looking mail is what spam filters catch."""
+    if STATE.get("paused"):  # /pause stops sending too, not only the new cards
+        return
     rows = db.get("lead_messages", select="id,tg_message_id,channel,review_note,body,leads(kind,status,signal,signal_until,needs_reply)",
                   review="eq.approved", order="created_at", limit="1000")
     rows.sort(key=tier)
@@ -1285,7 +1287,7 @@ def on_text(msg):
     if text == "/start" and not STATE.get("chat"):
         STATE["chat"] = chat
         save_state()
-        say("أهلاً أحمد 👋 ربطت هذا الحساب بالوكيل. ستصلك هنا الرسائل للموافقة والتقرير الصباحي.\nالأوامر: /report /today /queue /analyze /opps /radar /pause /resume")
+        say("أهلاً أحمد 👋 ربطت هذا الحساب بالوكيل. ستصلك هنا الرسائل للموافقة والتقرير الصباحي.\nالأوامر: /jobs /report /today /queue /analyze /opps /radar /pause /resume")
         return
     if str(chat) != str(STATE.get("chat")):
         return  # only the owner can control the agent
@@ -1339,8 +1341,10 @@ def on_text(msg):
     elif text == "/radar":
         import threading
         threading.Thread(target=lambda: run_radar(manual=True), daemon=True).start()
+    elif text == "/jobs":
+        threading.Thread(target=run_jobs, args=(True,), daemon=True).start()
     elif text == "/pause":
-        STATE["paused"] = True; save_state(); say("⏸ أوقفت إرسال المسودات. /resume للاستئناف")
+        STATE["paused"] = True; save_state(); say("⏸ توقّف كل شيء: لا بطاقات جديدة ولا إرسال. /resume للاستئناف")
     elif text == "/resume":
         STATE["paused"] = False; save_state(); say("▶️ استأنفت"); push_pending()
 
@@ -1678,6 +1682,52 @@ def run_radar(manual=False):
         _radar_busy.release()
 
 
+_jobs_busy = threading.Lock()
+
+
+def run_jobs(manual=False):
+    """Daily (or /jobs): paid project work. UN / donor notices plus a web search for Gulf project calls and crew registration pages.
+    Saves to the site and sends a digest. Never applies or writes to anyone."""
+    if not _jobs_busy.acquire(blocking=False):
+        if manual:
+            say("💼 البحث عن المشاريع يعمل الآن، انتظر نتيجته.")
+        return
+    try:
+        import importlib.util
+        import radar
+        if manual:
+            say("💼 أبحث عن مشاريع مدفوعة (الخليج والمنظمات)… دقيقة أو دقيقتان.")
+        spec = importlib.util.spec_from_file_location("freelance_radar", Path(__file__).resolve().parents[1] / "freelance-radar" / "radar.py")
+        fr = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fr)
+        groups, _, errors, n = fr.collect()
+        rows, model = fr.db_rows(groups), local_model()
+        found, failed = radar.scan_work(model, log=log) if model else ([], len(radar.WORK_QUERIES))
+        have = {r["url"] for r in rows}
+        rows += [{**{k: None for k in ("prize", "evidence")}, **r} for r in found if r["url"] not in have]
+        keys = {k for r in rows for k in r}  # the database wants the same keys in every row
+        rows = [{k: r.get(k) for k in keys} for r in rows]
+        if not n and failed == len(radar.WORK_QUERIES):
+            raise RuntimeError("كل المصادر لم تُفتح")
+        new = (db.req("POST", "opportunities", {"on_conflict": "url"}, rows, prefer="resolution=ignore-duplicates,return=representation") or []) if rows else []
+        log(f"💼 jobs: {n} notices, {len(rows)} open, {len(new)} new, {len(errors)} sources blocked, {failed} searches failed")
+        if new or manual:
+            show = sorted(new or rows, key=lambda x: -(x["fit"] or 0))
+            lines = [f"💼 {len(new)} فرصة شغل جديدة:" if new else f"💼 لا جديد اليوم. المفتوح: {len(rows)}"]
+            for x in show[:10]:
+                tag = "📋 سجّل اسمك" if x["kind"] == "crew" else "🎬 مشروع"
+                lines.append(f"\n{tag}: {x['title']}\n{x['organizer']} | {x['description'] or ''}" + (f" | يُغلق {x['deadline']}" if x["deadline"] else "")
+                             + (f"\nالشروط: {x['eligibility']}" if x["eligibility"] else "") + f"\n{x['url']}")
+            if failed or errors:
+                lines.append(f"\nلم يُفتح: {len(errors)} مصدر و{failed} بحث.")
+            say("\n".join(lines))
+    except Exception as e:
+        log("jobs failed:", e)
+        say(f"⚠️ فشل البحث عن المشاريع: {str(e)[:200]}")
+    finally:
+        _jobs_busy.release()
+
+
 def _run_opportunities(manual):
     import opportunities
     model = _local.get("model") or local_model()
@@ -1802,6 +1852,10 @@ def main():
                 STATE["opp_day"] = today  # once a day, even if the scan fails half-way
                 save_state()
                 threading.Thread(target=run_opportunities, daemon=True).start()
+            if STATE.get("chat") and datetime.now().hour >= report_hour and STATE.get("jobs_day") != today and not _jobs_busy.locked():
+                STATE["jobs_day"] = today  # once a day
+                save_state()
+                threading.Thread(target=run_jobs, daemon=True).start()
             if STATE.get("chat") and datetime.now().hour >= report_hour and STATE.get("radar_day") != today and not _radar_busy.locked():
                 STATE["radar_day"] = today  # once a day
                 save_state()

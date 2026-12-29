@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useOpportunities, useOpportunityActions } from "@/hooks/useOpportunities";
 import { useToast } from "@/hooks/useToast";
 import {
-  OPP_FIELD_LABEL, OPP_KIND_LABEL, OPP_SCOPE_LABEL, OPP_STATUS_LABEL, daysLeft, isActiveOpp, isJapanOpp, sortOpps,
+  OPP_FIELD_LABEL, OPP_KIND_LABEL, OPP_SCOPE_LABEL, OPP_STATUS_LABEL, WORK_KINDS, daysLeft, isActiveOpp, isJapanOpp, sortOpps,
   type OppKind, type OppStatus, type Opportunity,
 } from "@/lib/opportunities";
 
@@ -48,7 +48,7 @@ function Row({ o, open, onToggle }: { o: Opportunity; open: boolean; onToggle: (
           {o.eligibility && <p className="text-xs">🎯 الأهلية: {o.eligibility}</p>}
           {o.evidence && <p className="text-xs text-muted-foreground">دليل من المصدر: «{o.evidence}»</p>}
           <p className="text-[11px] text-muted-foreground">
-            {o.source === "seed" ? "برنامج دوري معروف" : o.source === "manual" ? "أضفته أنت" : "وجده الرادار"}
+            {o.source === "seed" ? "برنامج دوري معروف" : o.source === "manual" ? "أضفته أنت" : o.source === "freelance" ? "إعلان رسمي (UNDP أو DARPE أو ReliefWeb)" : o.source === "work" ? "وجده بحث المشاريع" : "وجده الرادار"}
             {o.last_checked ? ` · فُحصت الصفحة ${o.last_checked}` : ""} · تحقّق دائماً من الصفحة الرسمية قبل التقديم
           </p>
           <textarea className={`${sel} w-full`} rows={2} placeholder="ملاحظاتك: أي عمل أقدّم؟ ما الناقص؟" value={notes}
@@ -92,7 +92,7 @@ function AddManual() {
 
 export function Radar() {
   const { data: opps = [], isLoading, error } = useOpportunities();
-  const [kind, setKind] = useState("");
+  const [kind, setKind] = useState("work"); // paid project requests first; competitions and grants stay one click away
   const [scope, setScope] = useState("");
   const [field, setField] = useState("");
   const [japan, setJapan] = useState(false);
@@ -100,7 +100,7 @@ export function Radar() {
   const [open, setOpen] = useState<string | null>(null);
 
   const list = useMemo(() => opps
-    .filter((o) => (!kind || o.kind === kind) && (!scope || o.scope === scope) && (!field || o.field === field || o.field === "both"))
+    .filter((o) => (!kind || (kind === "work" ? WORK_KINDS.includes(o.kind) : o.kind === kind)) && (!scope || o.scope === scope) && (!field || o.field === field || o.field === "both"))
     .filter((o) => !japan || isJapanOpp(o))
     .filter((o) => show === "all" ? true : show === "mine" ? ["saved", "applying", "submitted", "won"].includes(o.status) : isActiveOpp(o))
     .sort(sortOpps), [opps, kind, scope, field, show, japan]);
@@ -121,6 +121,7 @@ export function Radar() {
           {Object.entries(OPP_SCOPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <select className={sel} value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option value="work">💼 شغل مدفوع (مشاريع وتسجيل ومناقصات)</option>
           <option value="">كل الأنواع</option>
           {Object.entries(OPP_KIND_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
@@ -143,6 +144,9 @@ export function Radar() {
         <p className="p-6 text-muted-foreground">
           لا فرص بعد. الرادار يبحث كل صباح من الوكيل (أو أرسل /radar على Telegram)، وتظهر البرامج المعروفة بعد تطبيق تحديث قاعدة البيانات.
         </p>
+      )}
+      {!isLoading && !error && opps.length > 0 && list.length === 0 && (
+        <p className="p-6 text-muted-foreground">لا شيء بهذا الفلتر الآن. أرسل /jobs للبوت على Telegram ليبحث، أو اختر «كل الأنواع».</p>
       )}
       {list.map((o) => <Row key={o.id} o={o} open={open === o.id} onToggle={() => setOpen(open === o.id ? null : o.id)} />)}
     </div>

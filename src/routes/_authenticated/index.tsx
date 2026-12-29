@@ -12,7 +12,7 @@ import { Funnel } from "@/components/Funnel";
 import { Radar } from "@/components/Radar";
 import { ReplyLessons } from "@/components/ReplyLessons";
 import { useOpportunities } from "@/hooks/useOpportunities";
-import { daysLeft, isActiveOpp } from "@/lib/opportunities";
+import { WORK_KINDS, isActiveOpp } from "@/lib/opportunities";
 import { KIND_LABEL, NAS_ASK_LABEL, NAS_SITE, STATUS_LABEL, emailBad, irbidFirst, localFirst, tierRank, type Lead, type LeadStatus } from "@/lib/leads";
 
 export const Route = createFileRoute("/_authenticated/")({
@@ -44,8 +44,7 @@ function Home() {
   const { data: touched = new Set<string>() } = useTouchedLeads();
   const { data: agent } = useAgentStatus();
   const { data: radarOpps = [] } = useOpportunities();
-  const radarOpen = radarOpps.filter(isActiveOpp).length;
-  const radarClosing = radarOpps.filter((o) => isActiveOpp(o) && (daysLeft(o.deadline) ?? 99) <= 14);
+  const radarWork = radarOpps.filter((o) => isActiveOpp(o) && WORK_KINDS.includes(o.kind));
   const fileRef = useRef<HTMLInputElement>(null);
   const [view, setView] = useState<View>("today");
   const [kind, setKind] = useState("");
@@ -160,8 +159,8 @@ function Home() {
     if (view === "today") return (
       <>
         <TodayQueue items={queue} onOpen={setSel} onDone={done} />
-        {radarClosing.length > 0 && (
-          <button className="mx-auto mb-4 block text-xs text-muted-foreground underline" onClick={() => go("opps")}>🏆 {radarClosing.length} منحة أو مسابقة تُغلق خلال 14 يوماً</button>
+        {radarWork.length > 0 && (
+          <button className="mx-auto mb-4 block text-xs text-muted-foreground underline" onClick={() => go("opps")}>💼 {radarWork.length} فرصة شغل مفتوحة: مشاريع وتسجيل كفريلانسر</button>
         )}
       </>
     );
@@ -169,7 +168,7 @@ function Home() {
       <>
         <h3 className="px-3 pt-4 pb-1 text-sm font-semibold">🔔 منظمات وعطاءات تحتاج تصويراً ({groups.signals.length})</h3>
         {groups.signals.length ? table(groups.signals, signalLine) : <p className="px-3 text-sm text-muted-foreground">لا شيء مفتوح الآن.</p>}
-        <h3 className="px-3 pt-6 pb-1 text-sm font-semibold">🏆 منح وجوائز وإقامات ومسابقات ({radarOpen})</h3>
+        <h3 className="px-3 pt-6 pb-1 text-sm font-semibold">💼 مشاريع وتسجيل كفريلانسر ({radarWork.length})، ثم منح ومسابقات</h3>
         <Radar />
       </>
     );
